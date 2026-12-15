@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REVO-80 레트로 포터블 카세트 플레이어 — 상세페이지 샘플</title>
+<meta name="description" content="상세페이지 제작 예시 — 860px 세로형 고전환 상세페이지 샘플.">
+<style>
+  :root{
+    --paper:#f4eee3;
+    --paper-2:#ece3d3;
+    --ink:#221e19;
+    --ink-2:#4a423a;
+    --muted:#877c6c;
+    --terra:#c1502e;
+    --olive:#6e6a45;
+    --mustard:#d9a544;
+    --line:#ddd2bf;
+    --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+    --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#ded5c6;font-family:var(--sans);color:var(--ink);line-height:1.75;letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+  .page{width:860px;max-width:100%;margin:0 auto;background:var(--paper);overflow:hidden}
+  section{padding:0 64px}
+  p{margin:0}
+  h2,h3{margin:0;font-family:var(--serif);letter-spacing:-.045em;line-height:1.28}
+
+  /* sample ribbon */
+  .ribbon{background:var(--ink);color:#f4eee3;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-align:center;padding:9px 12px}
+  .ribbon b{color:var(--mustard)}
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(180deg,#f7f2e9 0%,#efe6d6 62%,#e6dac6 100%);padding:52px 64px 0;position:relative}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+  .brandline{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--muted);margin-bottom:38px}
+  .brandline span:last-child{color:var(--terra)}
+  .hero .kicker{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--terra);margin-bottom:20px}
+  .hero h1{font-family:var(--serif);font-size:62px;line-height:1.12;font-weight:900;letter-spacing:-.055em;margin:0 0 22px}
+  .hero h1 em{color:var(--terra)}
+  .hero .sub{font-size:16.5px;color:var(--ink-2);line-height:1.85;max-width:520px}
+  .hero-art{position:relative;margin:34px -18px 0;display:flex;justify-content:center}
+  .hero-art svg{width:100%;max-width:600px}
+  .art-shadow{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);width:420px;height:26px;background:rgba(34,30,25,.18);filter:blur(11px);border-radius:50%}
+  .price-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:24px 0 44px;position:relative;z-index:2}
+  .price-bar .p-left .label{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+  .price-bar .p-left .amount{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+  .price-bar .amount b{font-size:40px;font-weight:900;letter-spacing:-.05em;font-family:var(--sans)}
+  .price-bar .amount s{font-size:16px;color:#a99d8b;font-weight:700}
+  .price-bar .p-left small{display:block;font-size:12.5px;color:var(--terra);font-weight:800;margin-top:2px}
+  .buy-btn{display:inline-flex;align-items:center;justify-content:center;height:60px;padding:0 40px;background:var(--terra);color:#fff;border-radius:999px;font-size:17px;font-weight:900;letter-spacing:-.02em;box-shadow:0 10px 24px rgba(193,80,46,.3);white-space:nowrap}
+  .badges4{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .badges4 div{padding:20px 6px;text-align:center;border-right:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.5}
+  .badges4 div:last-child{border-right:0}
+  .badges4 b{display:block;font-size:15px;color:var(--ink);font-weight:900;margin-bottom:3px}
+
+  /* ---------- generic ---------- */
+  .sec{padding-top:88px;padding-bottom:88px}
+  .sec-label{display:flex;align-items:center;gap:12px;font-size:11.5px;font-weight:900;letter-spacing:.2em;color:var(--terra);margin-bottom:22px}
+  .sec-label::before{content:"";width:26px;height:1.5px;background:var(--terra)}
+  .sec h2{font-size:40px;font-weight:900}
+  .sec h2 em{font-style:normal;color:var(--terra)}
+  p.desc{font-size:15.5px;color:var(--ink-2);line-height:1.9;margin-top:20px;max-width:660px}
+
+  /* ---------- problem ---------- */
+  .problem{background:var(--ink);color:#efe8dc}
+  .problem .sec-label{color:var(--mustard)}
+  .problem .sec-label::before{background:var(--mustard)}
+  .problem h2{color:#fff}
+  .problem h2 em{color:var(--mustard)}
+  .problem .desc{color:#a99f90}
+  .pain-list{margin-top:52px;display:grid;gap:0}
+  .pain-item{display:grid;grid-template-columns:76px 1fr;gap:24px;padding:30px 0;border-top:1px solid rgba(255,255,255,.12);align-items:start}
+  .pain-item .no{font-family:var(--serif);font-size:30px;font-weight:900;color:var(--mustard);opacity:.55;line-height:1}
+  .pain-item h3{font-size:21px;color:#fff;margin-bottom:8px}
+  .pain-item p{font-size:14.5px;color:#a99f90;line-height:1.85}
+  .problem .closing{margin-top:44px;padding:30px 34px;border-left:3px solid var(--mustard);background:rgba(255,255,255,.05);font-size:16.5px;line-height:1.85;color:#f0e9dd;font-family:var(--serif);letter-spacing:-.02em}
+  .problem .closing b{color:var(--mustard)}
+
+  /* ---------- features ---------- */
+  .feature{padding-top:78px;padding-bottom:78px;border-bottom:1px solid var(--line)}
+  .feature:last-of-type{border-bottom:0}
+  .f-no{font-size:12px;font-weight:900;letter-spacing:.2em;color:var(--terra)}
+  .feature h3{font-size:33px;margin:14px 0 16px;font-weight:900}
+  .feature .f-copy{font-size:15.5px;color:var(--ink-2);line-height:1.9}
+  .f-art{margin:34px 0 0;background:linear-gradient(160deg,#efe6d6,#e2d4bb);border-radius:20px;padding:34px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .f-art.dark{background:linear-gradient(160deg,#2b2721,#3d3730)}
+  .f-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+  .f-points div{background:#fbf7ef;border:1px solid var(--line);border-radius:12px;padding:16px 15px;font-size:12.8px;color:var(--ink-2);line-height:1.6}
+  .f-points b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:4px;font-weight:900}
+
+  /* ---------- compare ---------- */
+  .compare{background:var(--paper-2);padding-top:84px;padding-bottom:84px}
+  .cmp-table{margin-top:40px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fbf7ef}
+  .cmp-table table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .cmp-table th,.cmp-table td{padding:15px 12px;text-align:center;border-bottom:1px solid var(--line);color:var(--ink-2)}
+  .cmp-table tbody tr:last-child td{border-bottom:0}
+  .cmp-table th:first-child,.cmp-table td:first-child{text-align:left;font-weight:800;color:var(--ink);background:#f6f0e4;width:26%}
+  .cmp-table thead th{background:#efe7d8;font-size:12px;letter-spacing:.02em;color:var(--muted);vertical-align:bottom;line-height:1.4}
+  .cmp-table thead th.mine{background:var(--ink);color:#fff;font-size:14px;font-weight:900;position:relative}
+  .cmp-table thead th.mine small{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--mustard);margin-bottom:3px}
+  .cmp-table td.mine{background:#fdf9f1;font-weight:900;color:var(--ink)}
+  .cmp-table td.mine.y{color:var(--terra)}
+  .cmp-table .x{color:#b9ac99}
+  .cmp-note{margin-top:16px;font-size:11.5px;color:var(--muted);line-height:1.7}
+
+  /* ---------- specs ---------- */
+  .spec-list{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:38px;border-top:1px solid var(--line)}
+  .spec-list div{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .spec-list dt{color:var(--muted);font-weight:700;margin:0}
+  .spec-list dd{margin:0;font-weight:800;color:var(--ink);text-align:right}
+  .box-list{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:34px}
+  .box-list div{background:#fbf7ef;border:1px solid var(--line);border-radius:14px;padding:20px 8px;text-align:center;font-size:12px;font-weight:800;color:var(--ink-2)}
+  .box-list svg{width:34px;height:34px;margin:0 auto 10px}
+
+  /* ---------- howto ---------- */
+  .howto{background:var(--olive);color:#f2efe2;padding-top:80px;padding-bottom:80px}
+  .howto .sec-label{color:#e8dfb9}
+  .howto .sec-label::before{background:#e8dfb9}
+  .howto h2{color:#fff}
+  .howto .desc{color:#d9d6bd}
+  .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+  .how-card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:24px 22px}
+  .how-card .n{font-size:12px;font-weight:900;letter-spacing:.16em;color:#f0dfa0;margin-bottom:12px}
+  .how-card h4{margin:0 0 8px;font-size:16.5px;font-weight:900;color:#fff;letter-spacing:-.02em}
+  .how-card p{margin:0;font-size:13px;color:#dcd9c2;line-height:1.75}
+
+  /* ---------- faq ---------- */
+  .faq-item{border-bottom:1px solid var(--line);padding:26px 0}
+  .faq-item .q{display:flex;gap:12px;font-size:16.5px;font-weight:900;letter-spacing:-.02em;margin-bottom:10px}
+  .faq-item .q i{font-style:normal;color:var(--terra);font-family:var(--serif)}
+  .faq-item .a{display:flex;gap:12px;font-size:14.5px;color:var(--ink-2);line-height:1.9}
+  .faq-item .a i{font-style:normal;color:var(--muted);font-weight:900}
+
+  /* ---------- final cta ---------- */
+  .final{background:var(--terra);color:#fff;padding-top:74px;padding-bottom:70px;text-align:center}
+  .final h2{font-size:42px;color:#fff;line-height:1.24}
+  .final p{margin:18px auto 0;max-width:520px;font-size:15px;color:#ffe6dc;line-height:1.85}
+  .final .buy-btn{background:#fff;color:var(--terra);margin-top:30px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+  .final .guarantee{display:flex;justify-content:center;gap:26px;margin-top:34px;flex-wrap:wrap;font-size:12.5px;color:#ffe6dc;font-weight:700}
+  .final .guarantee span{display:inline-flex;align-items:center;gap:7px}
+  .final .guarantee span::before{content:"✓";color:#fff;font-weight:900}
+
+  .foot{background:var(--ink);color:#8e8477;font-size:11.5px;line-height:1.95;padding:34px 64px 40px;text-align:center}
+  .foot b{color:#d6ccbb}
+
+  @media (max-width:880px){
+    section{padding-left:26px;padding-right:26px}
+    .hero{padding-left:26px;padding-right:26px}
+    .hero h1{font-size:42px}
+    .hero .sub{font-size:15px}
+    .price-bar{flex-direction:column;align-items:flex-start;gap:16px}
+    .badges4{grid-template-columns:1fr 1fr}
+    .badges4 div:nth-child(2){border-right:0}
+    .sec h2{font-size:30px}
+    .feature h3{font-size:26px}
+    .f-points,.how-grid{grid-template-columns:1fr}
+    .spec-list{grid-template-columns:1fr}
+    .box-list{grid-template-columns:1fr 1fr}
+    .pain-item{grid-template-columns:1fr;gap:8px}
+    .final h2{font-size:30px}
+    .foot{padding-left:26px;padding-right:26px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ribbon">SAMPLE — 상세페이지 제작 <b>예시</b> · 상품명·가격·스펙은 모두 가상입니다 · <a href="index.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">← 전환설계소 소개로</a></div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="brandline"><span>REVO AUDIO</span><span>PORTABLE CASSETTE PLAYER</span></div>
+    <div class="kicker">2026 LIMITED · CREAM / OLIVE</div>
+    <h1>다시,<br>테이프의 <em>온도.</em></h1>
+    <p class="sub">
+      손끝으로 누르는 재생 버튼, 천천히 돌아가는 릴, 살짝 끼어드는 잡음까지.
+      스마트폰이 지워버린 그 감각을 380g에 담았습니다.
+    </p>
+
+    <div class="hero-art">
+      <div class="art-shadow"></div>
+      <svg viewBox="0 0 600 340" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f3ead8"/><stop offset="1" stop-color="#dfd0b6"/>
+          </linearGradient>
+          <linearGradient id="winG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4a4038"/><stop offset="1" stop-color="#2a2520"/>
+          </linearGradient>
+          <pattern id="grille" width="9" height="9" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="1.7" fill="#8d7f68" opacity=".55"/>
+          </pattern>
+        </defs>
+        <!-- handle -->
+        <path d="M196 96c0-30 24-48 54-48h100c30 0 54 18 54 48" stroke="#b9a889" stroke-width="11" stroke-linecap="round"/>
+        <!-- body -->
+        <rect x="76" y="92" width="448" height="196" rx="26" fill="url(#bodyG)" stroke="#c8b697" stroke-width="2"/>
+        <!-- top edge highlight -->
+        <rect x="88" y="100" width="424" height="14" rx="7" fill="#fff" opacity=".45"/>
+        <!-- speaker grille -->
+        <rect x="404" y="132" width="94" height="120" rx="14" fill="url(#grille)" stroke="#cdbb9b"/>
+        <!-- cassette window -->
+        <rect x="108" y="124" width="276" height="128" rx="12" fill="url(#winG)"/>
+        <rect x="120" y="136" width="252" height="104" rx="8" fill="#1c1916" opacity=".55"/>
+        <!-- reels -->
+        <circle cx="182" cy="188" r="38" fill="#e9dfca" opacity=".92"/>
+        <circle cx="182" cy="188" r="13" fill="#3a332c"/>
+        <circle cx="182" cy="188" r="5" fill="#d9a544"/>
+        <circle cx="310" cy="188" r="38" fill="#e9dfca" opacity=".92"/>
+        <circle cx="310" cy="188" r="13" fill="#3a332c"/>
+        <circle cx="310" cy="188" r="5" fill="#d9a544"/>
+        <!-- label area -->
+        <!-- buttons row -->
+        <rect x="108" y="262" width="52" height="12" rx="6" fill="#3a332c"/>
+        <rect x="170" y="262" width="36" height="12" rx="6" fill="#c1502e"/>
+        <rect x="216" y="262" width="36" height="12" rx="6" fill="#3a332c" opacity=".8"/>
+        <rect x="262" y="262" width="36" height="12" rx="6" fill="#3a332c" opacity=".55"/>
+        <rect x="308" y="262" width="52" height="12" rx="6" fill="#3a332c" opacity=".3"/>
+        <!-- knob -->
+        <circle cx="451" cy="284" r="15" fill="#c8b697" stroke="#a9987b" stroke-width="2"/>
+        <circle cx="451" cy="284" r="4" fill="#5a4f40"/>
+        <!-- feet -->
+        <rect x="112" y="286" width="34" height="9" rx="4.5" fill="#b9a889"/>
+        <rect x="454" y="286" width="34" height="9" rx="4.5" fill="#b9a889"/>
+      </svg>
+    </div>
+
+    <div class="price-bar">
+      <div class="p-left">
+        <div class="label">LAUNCH PRICE</div>
+        <div class="amount"><b>89,000원</b><s>129,000원</s></div>
+        <small>한정 수량 500대 · 31% 할인</small>
+      </div>
+      <div class="buy-btn">구매하기</div>
+    </div>
+
+    <div class="badges4">
+      <div><b>20시간</b>연속 재생</div>
+      <div><b>380g</b>한 손 무게</div>
+      <div><b>3초</b>블루투스 연결</div>
+      <div><b>1년</b>무상 A/S</div>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEM ============ -->
+  <section class="sec problem">
+    <div class="sec-label">WHY REVO-80</div>
+    <h2>음악은 넘치는데,<br><em>기억에 남는 음악</em>은 없다.</h2>
+    <p class="desc">
+      스트리밍은 수천 곡을 손끝에 쥐여줬지만, 그 대신 무언가를 잃었습니다.
+      한 장의 테이프를 끝까지 듣던 시간, 커버를 넘겨보던 설렘.
+    </p>
+
+    <div class="pain-list">
+      <div class="pain-item">
+        <div class="no">01</div>
+        <div>
+          <h3>스킵을 누르는 손이 먼저 움직입니다</h3>
+          <p>다음 곡 버튼이 3cm 옆에 있는 한, 우리는 어떤 곡도 끝까지 듣지 않습니다. 정해진 순서로 흐르는 음악은 듣는 사람을 조금 더 참게 만듭니다.</p>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div class="no">02</div>
+        <div>
+          <h3>스피커는 예쁜데, 방에는 어울리지 않습니다</h3>
+          <p>플라스틱 타원형 스피커는 책상 위에서 늘 이물감을 남깁니다. 가구와 같이 늙어가는 물건이 필요했습니다.</p>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div class="no">03</div>
+        <div>
+          <h3>옛 오디오는 쓰고 싶어도 쓸 수가 없습니다</h3>
+          <p>중고 카세트 데크는 1kg이 넘고 전원 코드가 필요합니다. 좋아하는 테이프가 있어도 꺼낼 일이 없습니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="closing">
+      그래서 만들었습니다. <b>테이프는 그대로, 무게는 절반으로.</b><br>
+      방 한쪽에 두고, 매일 손이 가는 크기의 플레이어.
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="feature">
+    <div class="f-no">POINT 01</div>
+    <h3>테이프를 넣으면,<br>곧바로 블루투스 스피커.</h3>
+    <p class="f-copy">
+      카세트를 재생하는 그 순간, REVO-80은 블루투스 5.3 송신기로도 변신합니다.
+      <b>재생 중인 소리를 휴대폰이나 헤드폰으로 그대로 보낼 수 있어</b> — 좋아하는 테이프를 무선 이어폰으로, 심야에도 볼륨 걱정 없이 들을 수 있습니다.
+    </p>
+    <div class="f-art">
+      <svg viewBox="0 0 520 210" aria-hidden="true" style="width:100%;max-width:470px">
+        <defs>
+          <linearGradient id="phoneG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a332c"/><stop offset="1" stop-color="#221e19"/></linearGradient>
+        </defs>
+        <!-- player mini -->
+        <rect x="24" y="58" width="180" height="96" rx="14" fill="#efe5d2" stroke="#c8b697" stroke-width="2"/>
+        <rect x="42" y="76" width="96" height="46" rx="6" fill="#2a2520"/>
+        <circle cx="66" cy="99" r="13" fill="#e9dfca"/><circle cx="66" cy="99" r="4" fill="#3a332c"/>
+        <circle cx="114" cy="99" r="13" fill="#e9dfca"/><circle cx="114" cy="99" r="4" fill="#3a332c"/>
+        <rect x="150" y="80" width="40" height="56" rx="8" fill="#d9c9ac"/>
+        <rect x="42" y="130" width="34" height="8" rx="4" fill="#c1502e"/>
+        <rect x="84" y="130" width="24" height="8" rx="4" fill="#3a332c" opacity=".7"/>
+        <text x="114" y="176" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#877c6c" font-weight="700">REVO-80 · 재생 중</text>
+        <!-- waves -->
+        <path d="M226 96c18-26 36-26 54 0s36 26 54 0" stroke="#c1502e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M232 118c16-22 32-22 48 0s32 22 48 0" stroke="#c1502e" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".45"/>
+        <!-- phone -->
+        <rect x="356" y="30" width="112" height="164" rx="18" fill="url(#phoneG)"/>
+        <rect x="364" y="38" width="96" height="148" rx="13" fill="#f4eee3"/>
+        <circle cx="412" cy="60" r="13" fill="#c1502e" opacity=".18"/>
+        <path d="M406 60l5 5 8-9" stroke="#c1502e" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="412" y="88" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#221e19" font-weight="800">REVO-80</text>
+        <text x="412" y="102" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#877c6c">연결됨</text>
+        <rect x="378" y="118" width="68" height="4" rx="2" fill="#ddd2bf"/>
+        <rect x="378" y="118" width="42" height="4" rx="2" fill="#c1502e"/>
+        <rect x="378" y="134" width="68" height="3" rx="1.5" fill="#ece3d3"/>
+        <rect x="378" y="144" width="52" height="3" rx="1.5" fill="#ece3d3"/>
+        <circle cx="412" cy="170" r="11" fill="#c1502e"/>
+        <path d="M408 170l3 0 0-4 5 4-5 4 0-3-3 0z" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="f-points">
+      <div><b>Bluetooth 5.3</b>송신·수신 겸용. 지연 40ms 이하</div>
+      <div><b>3.5mm LINE-IN</b>다른 기기 소리도 카세트 톤으로</div>
+      <div><b>EQ 3모드</b>FLAT · RETRO · BASS 원터치 전환</div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="f-no">POINT 02</div>
+    <h3>380g. 가방에 넣고<br>나가도 무겁지 않습니다.</h3>
+    <p class="f-copy">
+      가로 190mm, 두께 38mm. 성인 손 한 뼘에 들어오는 크기입니다.
+      내장 배터리는 <b>최대 20시간</b> — 출근길부터 퇴근 후 산책까지 충전 없이 하루를 덮습니다.
+    </p>
+    <div class="f-art dark">
+      <svg viewBox="0 0 480 210" aria-hidden="true" style="width:100%;max-width:430px">
+        <!-- badges -->
+        <rect x="52" y="10" width="104" height="42" rx="11" fill="#2b2721"/>
+        <text x="104" y="29" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#e4d8c1" font-weight="900">20 H</text>
+        <text x="104" y="43" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#a99f90" letter-spacing="1">연속 재생</text>
+        <rect x="324" y="10" width="104" height="42" rx="11" fill="#c1502e"/>
+        <text x="376" y="29" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#fff" font-weight="900">380 g</text>
+        <text x="376" y="43" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#ffd9cb" letter-spacing="1">한 손 무게</text>
+
+        <!-- side profile body -->
+        <rect x="60" y="86" width="360" height="44" rx="22" fill="#e4d8c1"/>
+        <rect x="60" y="86" width="360" height="13" rx="6.5" fill="#fff" opacity=".32"/>
+        <rect x="74" y="108" width="292" height="6" rx="3" fill="#cbbca0" opacity=".9"/>
+        <rect x="404" y="96" width="17" height="24" rx="5" fill="#c1502e"/>
+        <circle cx="92" cy="111" r="4.5" fill="#b9a889"/>
+        <circle cx="392" cy="111" r="4.5" fill="#b9a889"/>
+
+        <!-- dimension -->
+        <path d="M60 150h360" stroke="#d9a544" stroke-width="1.2" stroke-dasharray="4 5" opacity=".8"/>
+        <path d="M60 144v12M420 144v12" stroke="#d9a544" stroke-width="1.2" opacity=".8"/>
+        <rect x="206" y="140" width="68" height="21" rx="6" fill="#2b2721"/>
+        <text x="240" y="155" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#d9a544" font-weight="800" letter-spacing=".5">190 mm</text>
+
+        <!-- thickness -->
+        <path d="M440 86v44" stroke="#d9a544" stroke-width="1.2" stroke-dasharray="3 4" opacity=".55"/>
+        <text x="452" y="112" font-family="sans-serif" font-size="9" fill="#a99f90" font-weight="700">38</text>
+      </svg>
+    </div>
+    <div class="f-points">
+      <div><b>내장 2,600mAh</b>USB-C 충전, 2시간 완충</div>
+      <div><b>자동 역재생</b>테이프 끝에서 저절로 뒤집힘</div>
+      <div><b>크림 / 올리브</b>가구에 녹는 무광 마감</div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="f-no">POINT 03</div>
+    <h3>버튼 하나로<br>그 시절의 소리가 납니다.</h3>
+    <p class="f-copy">
+      기계식 버튼은 장식이 아닙니다. <b>누르는 깊이와 걸리는 느낌</b>을 그대로 살려,
+      전원을 켜지 않고도 손이 먼저 기억합니다. 톤은 요즘 음향처럼 평평하지 않게, 테이프 특유의 따뜻한 중역을 남겼습니다.
+    </p>
+
+    <div class="f-art">
+      <svg viewBox="0 0 520 180" aria-hidden="true" style="width:100%;max-width:470px">
+        <!-- button row -->
+        <rect x="30" y="54" width="62" height="56" rx="12" fill="#3a332c"/>
+        <path d="M65 73 L53 82 L65 91 Z" fill="#e4d8c1"/>
+        <path d="M55 73 L43 82 L55 91 Z" fill="#e4d8c1" opacity=".75"/>
+
+        <rect x="104" y="54" width="62" height="56" rx="12" fill="#c1502e"/>
+        <path d="M128 72 L144 82 L128 92 Z" fill="#fff"/>
+
+        <rect x="178" y="54" width="62" height="56" rx="12" fill="#3a332c" opacity=".9"/>
+        <path d="M203 73 L215 82 L203 91 Z" fill="#e4d8c1"/>
+        <path d="M213 73 L225 82 L213 91 Z" fill="#e4d8c1" opacity=".75"/>
+
+        <rect x="252" y="54" width="62" height="56" rx="12" fill="#3a332c" opacity=".75"/>
+        <rect x="274" y="74" width="18" height="16" rx="2" fill="#e4d8c1"/>
+
+        <rect x="326" y="54" width="62" height="56" rx="12" fill="#3a332c" opacity=".55"/>
+        <rect x="346" y="72" width="6" height="20" rx="2" fill="#e4d8c1"/>
+        <rect x="360" y="72" width="6" height="20" rx="2" fill="#e4d8c1"/>
+
+        <!-- volume knob -->
+        <circle cx="452" cy="82" r="27" fill="#c8b697" stroke="#a9987b" stroke-width="2"/>
+        <circle cx="452" cy="82" r="5" fill="#5a4f40"/>
+        <path d="M452 57v9" stroke="#5a4f40" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- labels -->
+        <g font-family="sans-serif" font-size="8" fill="#a99d8b" font-weight="700" letter-spacing="1.2" text-anchor="middle">
+          <text x="61" y="130">REW</text>
+          <text x="135" y="130">PLAY</text>
+          <text x="209" y="130">FF</text>
+          <text x="283" y="130">STOP</text>
+          <text x="357" y="130">PAUSE</text>
+          <text x="452" y="130">VOL</text>
+        </g>
+      </svg>
+    </div>
+    <div class="f-points">
+      <div><b>4.76 cm/s</b>표준 테이프 속도 그대로</div>
+      <div><b>5W 풀레인지</b>작은 방을 채우는 출력</div>
+      <div><b>테이프 보호</b>자동 정지 · 헤드 클리닝 모드</div>
+    </div>
+  </section>
+
+  <!-- ============ COMPARE ============ -->
+  <section class="compare">
+    <div class="sec-label">COMPARE</div>
+    <h2>같은 가격대,<br>무엇이 다를까요.</h2>
+    <p class="desc">시중에 파는 ‘레트로 감성’ 스피커는 대부분 카세트를 재생하지 못합니다. 실제 재생이 되는지, 무선으로 보낼 수 있는지 확인하세요.</p>
+
+    <div class="cmp-table">
+      <table>
+        <thead>
+          <tr>
+            <th>비교 항목</th>
+            <th class="mine"><small>REVO-80</small>본 제품</th>
+            <th>일반 블루투스<br>스피커</th>
+            <th>중고 카세트<br>데크</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>카세트 재생</td><td class="mine y">가능</td><td class="x">불가</td><td>가능</td></tr>
+          <tr><td>블루투스 송신<br><span style="font-size:11px;color:#a99d8b">(테이프 소리를 무선으로)</span></td><td class="mine y">가능 (5.3)</td><td class="x">수신만</td><td class="x">불가</td></tr>
+          <tr><td>무게</td><td class="mine">380 g</td><td>540 g</td><td>1,200 g 이상</td></tr>
+          <tr><td>연속 재생</td><td class="mine y">20 시간</td><td>12 시간</td><td>전원 연결 필요</td></tr>
+          <tr><td>충전 방식</td><td class="mine">USB-C</td><td>USB-C</td><td class="x">해당 없음</td></tr>
+          <tr><td>자동 역재생</td><td class="mine y">지원</td><td class="x">—</td><td class="x">기종별 상이</td></tr>
+          <tr><td>무상 A/S</td><td class="mine y">1년</td><td>6개월</td><td class="x">없음</td></tr>
+          <tr><td>가격</td><td class="mine">89,000원</td><td>79,000원~</td><td>150,000원~</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-note">※ 비교 수치는 동급 가격대(8~10만원) 휴대용 스피커 평균 사양과 중고 카세트 데크 일반 사양을 기준으로 정리한 예시입니다.</p>
+  </section>
+
+  <!-- ============ SPECS ============ -->
+  <section class="sec">
+    <div class="sec-label">SPEC</div>
+    <h2>제품 사양</h2>
+    <dl class="spec-list">
+      <div><dt>재생 방식</dt><dd>카세트 (4.76 cm/s)</dd></div>
+      <div><dt>무선</dt><dd>Bluetooth 5.3 (송신·수신)</dd></div>
+      <div><dt>출력</dt><dd>5W 풀레인지</dd></div>
+      <div><dt>주파수 응답</dt><dd>60Hz – 12kHz</dd></div>
+      <div><dt>배터리</dt><dd>2,600mAh 내장 (최대 20시간)</dd></div>
+      <div><dt>충전</dt><dd>USB-C, 완충 2시간</dd></div>
+      <div><dt>크기 / 무게</dt><dd>190 × 84 × 38 mm / 380 g</dd></div>
+      <div><dt>색상</dt><dd>크림, 올리브</dd></div>
+      <div><dt>구성</dt><dd>본체, USB-C 케이블, 파우치, 설명서</dd></div>
+      <div><dt>보증</dt><dd>구입일로부터 1년</dd></div>
+    </dl>
+
+    <div class="box-list">
+      <div>
+        <svg viewBox="0 0 40 40" fill="none"><rect x="6" y="10" width="28" height="20" rx="4" stroke="#c1502e" stroke-width="2"/><circle cx="15" cy="20" r="4" stroke="#c1502e" stroke-width="2"/><circle cx="25" cy="20" r="4" stroke="#c1502e" stroke-width="2"/></svg>
+        본체
+      </div>
+      <div>
+        <svg viewBox="0 0 40 40" fill="none"><path d="M20 8v18" stroke="#c1502e" stroke-width="2"/><rect x="15" y="4" width="10" height="6" rx="2" stroke="#c1502e" stroke-width="2"/><path d="M14 26h12" stroke="#c1502e" stroke-width="2" stroke-linecap="round"/></svg>
+        USB-C 케이블
+      </div>
+      <div>
+        <svg viewBox="0 0 40 40" fill="none"><path d="M8 16h24l-2 16H10z" stroke="#c1502e" stroke-width="2" stroke-linejoin="round"/><path d="M14 16c0-6 12-6 12 0" stroke="#c1502e" stroke-width="2"/></svg>
+        파우치
+      </div>
+      <div>
+        <svg viewBox="0 0 40 40" fill="none"><rect x="9" y="7" width="22" height="26" rx="2" stroke="#c1502e" stroke-width="2"/><path d="M14 14h12M14 20h12M14 26h7" stroke="#c1502e" stroke-width="2" stroke-linecap="round"/></svg>
+        설명서
+      </div>
+      <div>
+        <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="12" stroke="#c1502e" stroke-width="2"/><circle cx="20" cy="20" r="4" stroke="#c1502e" stroke-width="2"/></svg>
+        스티커
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW TO ============ -->
+  <section class="howto">
+    <div class="sec-label">HOW TO</div>
+    <h2>처음 켜는 날,<br>3분이면 충분합니다.</h2>
+    <p class="desc">테이프를 넣고 뚜껑을 닫은 뒤 재생 버튼을 누르면 끝. 블루투스 연결은 휴대폰 설정에서 REVO-80을 선택하면 됩니다.</p>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="n">STEP 01</div>
+        <h4>테이프 넣기</h4>
+        <p>윗면 뚜껑을 열고 테이프를 넣습니다. 방향은 자동 감지되어 뒤집지 않아도 됩니다.</p>
+      </div>
+      <div class="how-card">
+        <div class="n">STEP 02</div>
+        <h4>재생 누르기</h4>
+        <p>기계식 PLAY 버튼을 끝까지 누릅니다. 릴이 돌기 시작하면 재생 중입니다.</p>
+      </div>
+      <div class="how-card">
+        <div class="n">STEP 03</div>
+        <h4>무선으로 듣기</h4>
+        <p>BT 버튼을 2초간 누르면 송신 모드. 휴대폰·이어폰에서 REVO-80을 선택하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="sec">
+    <div class="sec-label">Q&amp;A</div>
+    <h2>구매 전,<br>많이 묻는 것들.</h2>
+
+    <div style="margin-top:34px">
+      <div class="faq-item">
+        <p class="q"><i>Q.</i>테이프가 없어도 쓸 수 있나요?</p>
+        <p class="a"><i>A.</i>네. 블루투스 수신 모드로 휴대폰 음악을 그대로 재생할 수 있습니다. 테이프 없이도 일반 스피커처럼 사용하시고, 테이프가 있을 때만 카세트 플레이어로 쓰시면 됩니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><i>Q.</i>음질은 요즘 스피커만큼 좋나요?</p>
+        <p class="a"><i>A.</i>저음의 해상도는 최신 스피커보다 낮습니다. 대신 테이프 특유의 따뜻한 중역을 살려 EQ를 잡았고, FLAT 모드에서는 최대한 원음에 가깝게 들립니다. ‘레트로한 질감’을 원하시는 분께 맞습니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><i>Q.</i>녹음도 되나요? MP3로 옮길 수 있나요?</p>
+        <p class="a"><i>A.</i>본 제품은 <b>재생 전용</b>입니다. 카세트 녹음은 지원하지 않습니다. 테이프를 디지털로 남기시려면 LINE-IN 출력을 오디오 인터페이스에 연결하는 방식을 권해드립니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><i>Q.</i>테이프가 끊어지거나 늘어나면 어떻게 하나요?</p>
+        <p class="a"><i>A.</i>헤드와 캡스턴을 자동으로 청소하는 모드가 있어 마찰을 줄입니다. 그래도 테이프는 소모품이라 오래된 테이프는 늘어날 수 있습니다. 고무 벨트는 소모품으로, 1년 내 무상 교체해 드립니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><i>Q.</i>배터리를 직접 교체할 수 있나요?</p>
+        <p class="a"><i>A.</i>내장형이라 직접 교체는 어렵습니다. 500회 충·방전 후에도 용량이 80% 이상 유지되도록 설계했고, 이후에는 서비스센터에서 유상 교체가 가능합니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><i>Q.</i>교환·환불은 어떻게 되나요?</p>
+        <p class="a"><i>A.</i>수령 후 7일 이내 미사용 상태라면 교환·환불이 가능합니다. 단순 변심의 경우 왕복 배송비가 발생하며, 제품 불량은 판매자가 부담합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="final">
+    <div class="sec-label" style="justify-content:center;color:#ffd9cb">LAST CALL</div>
+    <h2>한정 500대,<br>런칭가로 만나보세요.</h2>
+    <p>지금 주문하시면 크림·올리브 중 선택, 전용 파우치까지 함께 보내드립니다. 재입고 시 정가 129,000원으로 판매됩니다.</p>
+    <div class="buy-btn">89,000원에 구매하기</div>
+    <div class="guarantee">
+      <span>1년 무상 A/S</span>
+      <span>7일 내 교환·환불</span>
+      <span>당일 출고 (평일 14시 이전)</span>
+    </div>
+  </section>
+
+  <div class="foot">
+    <b>본 페이지는 상세페이지 제작 예시(SAMPLE)입니다.</b><br>
+    REVO-80은 실제 판매 상품이 아니며, 상품명·가격·사양·비교 수치는 구성을 보여드리기 위한 가상 정보입니다.<br>
+    제작 · 전환설계소 (스마트스토어·쿠팡 상세페이지 기획·디자인)
+  </div>
+
+</div>
+</body>
+</html>
