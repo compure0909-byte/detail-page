@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP-180 오디오필 마스터 LP 한정판 — 상세페이지 시안 02 | 전환설계소</title>
+<meta name="description" content="180g 바이닐·하프스피드 커팅·손번호 1,000장 한정판 LP 기프트 에디션 상세페이지 시안. 860px 세로형, 전환설계소 제작 예시.">
+<link rel="stylesheet" href="lp-base.css">
+<style>
+  :root{
+    --paper:#f7f2e6;--paper-2:#efe7d5;--card:#fbf7ee;
+    --ink:#1a1712;--ink-2:#4d4638;--muted:#8a8172;
+    --line:rgba(26,23,18,.16);--accent:#8c3524;--accent-2:#c08a63;--brass:#a8874e;--radius:0;
+  }
+  body{background:#ded7c7}
+  .dbl{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);height:5px;margin:0}
+  .masthead{border-bottom:0}
+  .hero{padding-top:30px}
+  .hero h1{font-size:52px;line-height:1.22;letter-spacing:-.05em}
+  .hero h1 em{color:var(--accent)}
+  .hero .sub{margin-top:22px;max-width:560px;font-size:15px;line-height:2.05;color:var(--ink-2)}
+  .hero-fig{margin-top:30px;height:auto;border:1px solid var(--line)}
+  .hero-fig img{height:auto}
+  .hero-price{padding:24px 0 30px}
+  .index{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .index span b{color:var(--ink);font-weight:900}
+  .ednote{margin-top:18px;padding:18px 22px;border:1px solid var(--line);background:var(--card);font-size:12.5px;color:var(--ink-2);line-height:1.9}
+  .ednote b{color:var(--accent)}
+  .editorial{margin-top:16px;font-size:15px;line-height:2.15;color:var(--ink-2)}
+  .editorial p+p{margin-top:18px}
+  .editorial .dropcap::first-letter{font-size:64px;padding-right:14px}
+  .pullquote{
+    margin:34px 0 0;padding:30px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+    font-family:var(--serif);font-size:23px;line-height:1.66;letter-spacing:-.035em;text-align:center;color:var(--ink);
+  }
+  .pullquote small{display:block;margin-top:12px;font-family:var(--sans);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+  .num-sec{display:flex;align-items:flex-start;gap:18px;border-top:1px solid var(--line);padding-top:22px}
+  .num-sec .idx{font-family:var(--serif);font-size:34px;font-weight:800;line-height:1;color:var(--accent);opacity:.85}
+  .tracks{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;margin-top:26px}
+  .side-h{font-size:10px;font-weight:900;letter-spacing:.3em;color:var(--accent);padding-bottom:8px;border-bottom:1px solid var(--ink)}
+  .tracks ol{list-style:none;margin:0;padding:0}
+  .tracks li{display:flex;align-items:baseline;gap:9px;padding:9px 0;border-bottom:1px dotted rgba(26,23,18,.28);font-size:13px}
+  .tracks .no{width:20px;flex:0 0 auto;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tracks .tt{flex:1;letter-spacing:-.02em;font-weight:700}
+  .tracks .tm{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .editions{border-top:1px solid var(--line);margin-top:26px}
+  .edition{display:grid;grid-template-columns:1fr 132px;gap:16px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+  .edition .tag{font-size:9.5px;font-weight:900;letter-spacing:.22em;color:var(--accent);margin-bottom:6px}
+  .edition h4{font-family:var(--serif);font-size:18px;margin-bottom:6px}
+  .edition p{font-size:12.5px;color:var(--ink-2);line-height:1.8}
+  .edition .pr{text-align:right;font-size:16px;font-weight:900;letter-spacing:-.03em;line-height:1.3}
+  .edition .pr span{display:block;font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:0}
+  .kit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+  .kit > div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);padding:14px 16px;font-size:12.5px;line-height:1.6}
+  .kit span{font-size:9.5px;letter-spacing:.16em;color:var(--accent);font-weight:900;padding-top:2px}
+  .kit b{display:block;font-size:12.5px;letter-spacing:-.02em}
+  .kit i{font-style:normal;font-size:11px;color:var(--muted)}
+  @media (max-width:760px){
+    .hero h1{font-size:33px;line-height:1.28}
+    .tracks{grid-template-columns:1fr;gap:0}
+    .tracks .side-b{margin-top:26px}
+    .edition{grid-template-columns:1fr;gap:8px}
+    .edition .pr{text-align:left}
+    .kit{grid-template-columns:1fr}
+    .pullquote{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ribbon">SAMPLE — 상세페이지 제작 <b>시안 02</b> · 레이블·음반·가격은 모두 가상입니다 · <a href="../index.html">← 전환설계소 포트폴리오</a></div>
+
+  <!-- ===== HERO ===== -->
+  <section class="pad hero">
+    <div class="masthead">
+      <span><b>ARCHIVE PRESS</b> &nbsp;/&nbsp; AP-180</span>
+      <span>MASTER CUT SERIES · NO. 001</span>
+    </div>
+    <div class="dbl" style="margin-top:14px"></div>
+
+    <div style="padding-top:36px">
+      <p class="label">180g Virgin Vinyl · Half-speed master · Numbered 1,000</p>
+      <h1>한 장의 <em>무게</em>로<br>남는 음악.</h1>
+      <p class="sub">
+        스트리밍은 편리하지만 남지 않습니다. 마스터 테이프를 반속으로 새기고,
+        180g 바이닐에 눌러 담고, 자켓 안쪽에 번호를 손으로 적었습니다.
+        1,000장. 그다음은 없습니다.
+      </p>
+    </div>
+
+    <div class="fig hero-fig">
+      <img src="img/lp-jacket-edition.jpg" alt="게이트폴드 LP 자켓과 프린트 이너 슬리브, 180g 바이닐 레코드 플랫레이" width="1402" height="1122">
+    </div>
+    <div class="figcap"><span><b>AP-180</b> Gatefold jacket · Printed inner sleeve · 180g</span><span>Archive Press</span></div>
+
+    <div class="hero-price">
+      <div class="price">
+        <div>
+          <div class="lbl">Edition price</div>
+          <div class="amt"><b>79,000원</b><s>92,000원</s></div>
+          <div class="sub">1,000장 한정 · 손번호 · 재판 없음</div>
+        </div>
+        <div class="btnrow" style="flex:0 0 auto">
+          <a href="#cta" class="btn">구매하기</a>
+        </div>
+      </div>
+      <div class="index">
+        <span>카탈로그 <b>AP-180-001</b></span>
+        <span>재생 <b>33⅓ rpm</b></span>
+        <span>총중량 <b>620g</b></span>
+        <span>프레싱 <b>EU</b></span>
+      </div>
+    </div>
+
+    <div class="badges">
+      <div><b>180g</b>버진 바이닐</div>
+      <div><b>Half-speed</b>반속 커팅</div>
+      <div><b>1,000장</b>손번호 한정</div>
+      <div><b>게이트폴드</b>350g 자켓</div>
+    </div>
+
+    <div class="ednote">
+      <b>이 페이지는 시안입니다.</b> 실제 판매되지 않으며, 수록곡·아티스트·레이블은 예시로 작성한 가상의 내용입니다.
+      실무에서는 음원 권리와 아티스트 승인 여부를 먼저 확인한 뒤 이 구조에 맞춰 카피를 작성합니다.
+    </div>
+  </section>
+
+  <!-- ===== 01 WHY ===== -->
+  <section class="pad sec">
+    <p class="label">01 — Why a record, again</p>
+    <h2>재생 버튼은 없습니다.<br>있던 것은, <em style="color:var(--accent)">순서</em>였습니다.</h2>
+    <p class="lead">
+      레코드는 곡을 담는 그릇이 아니라, 곡을 놓는 방식입니다.
+      A면을 끝까지 듣고 판을 뒤집어야 B면이 시작됩니다.
+      그 한 번의 동작이 앨범을 처음부터 끝까지 듣게 만듭니다.
+      우리가 LP를 다시 만드는 이유는 음질 자랑이 아니라 이 순서 때문입니다.
+    </p>
+
+    <div class="editorial">
+      <p>
+        <b style="color:var(--ink);font-size:16px">이 음반은 마스터 테이프에서 바로 커팅했습니다.</b>
+        CD를 다시 새기거나 스트리밍 파일을 받아 쓰지 않았습니다.
+        커팅 헤드는 원래 속도의 절반으로 돌았고, 그만큼 홈의 간격은 두 배로 넓어졌습니다.
+        같은 길이를 더 천천히, 더 깊게 새겼다는 뜻입니다.
+      </p>
+      <p>
+        프레싱은 180g 버진 바이닐로 진행했습니다. 재생 반이 얇으면 판이 미세하게 휘고,
+        그 휘어짐이 저역의 흔들림으로 들립니다. 180g은 그 흔들림을 줄이는 가장 단순한 방법입니다.
+        자켓은 350g 게이트폴드, 이너 슬리브는 정전기 방지 프린트 슬리브입니다.
+      </p>
+    </div>
+
+    <div class="pullquote">
+      “다시 듣고 싶은 음악은,<br>다시 꺼낼 수 있는 곳에 있어야 합니다.”
+      <small>Archive Press — 제작 노트에서</small>
+    </div>
+
+    <div class="fig fig--mid" style="margin-top:32px">
+      <img src="img/lp-vinyl-stack.jpg" alt="180g 바이닐 레코드 더미와 아이보리 센터 레이블 클로즈업" width="1536" height="1024">
+    </div>
+    <div class="figcap"><span><b>01</b> 180g 프레싱 · 무지 센터 레이블</span><span>AP-180 / Detail</span></div>
+  </section>
+
+  <!-- ===== 02 CRAFT STEPS ===== -->
+  <section class="pad sec" style="background:var(--paper-2);padding-top:64px">
+    <p class="label">02 — How it is made</p>
+    <h2>만드는 데<br>석 달이 걸립니다.</h2>
+    <p class="lead">한 장을 만드는 순서는 정해져 있습니다. 어느 단계도 줄이지 않습니다.</p>
+
+    <div class="steps">
+      <div>
+        <div class="d">STEP 01</div>
+        <h4>마스터 확인</h4>
+        <p>아티스트가 승인한 마스터 테이프를 스튜디오에서 다시 재생해 상태를 확인합니다. 이 단계에서 대부분의 일정이 갈립니다.</p>
+      </div>
+      <div>
+        <div class="d">STEP 02</div>
+        <h4>하프스피드 커팅</h4>
+        <p>33⅓을 16⅔로 낮춰 커팅합니다. 헤드가 홈을 따라갈 시간이 두 배가 되고, 고역의 왜곡이 줄어듭니다.</p>
+      </div>
+      <div>
+        <div class="d">STEP 03</div>
+        <h4>180g 프레싱</h4>
+        <p>EU 프레스에서 180g으로 압착하고, 한 장씩 눈으로 검수합니다. 불량은 이 단계에서 걸러집니다.</p>
+      </div>
+    </div>
+
+    <div class="g2" style="margin-top:28px;align-items:center">
+      <div class="fig" style="height:280px">
+        <img src="img/lp-hero-turntable.jpg" alt="월넛 플린스 턴테이블에 올려진 레코드" width="1536" height="1024">
+      </div>
+      <div>
+        <p class="label label--plain" style="margin-bottom:10px;color:var(--accent)">Playback</p>
+        <h3 style="font-size:21px;margin-bottom:10px">재생기는<br>아무거나 괜찮습니다.</h3>
+        <p style="font-size:13px;color:var(--ink-2);line-height:1.95">
+          이 음반은 특정 기기를 가리지 않습니다. 10만원대 입문 턴테이블에서도, 30년 된 고물에서도 같은 홈을 읽습니다.
+          다만 <b style="color:var(--ink)">바늘 압력은 2.0g으로 맞춰 주세요.</b> 그 값이 이 판을 오래 쓰는 방법입니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 TRACKLIST ===== -->
+  <section class="pad sec">
+    <p class="label">03 — Tracklist</p>
+    <h2>수록곡.</h2>
+    <p class="lead">총 38분 12초. A면 19분, B면 19분. 한 면이 20분을 넘지 않도록 커팅했습니다. 소리가 안쪽으로 갈수록 좁아지는 것을 막기 위해서입니다.</p>
+
+    <div class="tracks">
+      <div>
+        <div class="side-h">SIDE A</div>
+        <ol>
+          <li><span class="no">01</span><span class="tt">First Light</span><span class="tm">4:12</span></li>
+          <li><span class="no">02</span><span class="tt">종이 지도</span><span class="tm">3:48</span></li>
+          <li><span class="no">03</span><span class="tt">Slow Curve</span><span class="tm">5:06</span></li>
+          <li><span class="no">04</span><span class="tt">겨울 수영</span><span class="tm">6:01</span></li>
+        </ol>
+      </div>
+      <div class="side-b">
+        <div class="side-h">SIDE B</div>
+        <ol>
+          <li><span class="no">05</span><span class="tt">Room Tone</span><span class="tm">3:30</span></li>
+          <li><span class="no">06</span><span class="tt">밤의 서랍</span><span class="tm">4:44</span></li>
+          <li><span class="no">07</span><span class="tt">Analog Sleep</span><span class="tm">5:12</span></li>
+          <li><span class="no">08</span><span class="tt">다시, 처음</span><span class="tm">5:39</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="small" style="margin-top:14px">※ 수록곡은 시안용 가상 트랙입니다. 실제 의뢰 시에는 음원 권리자 승인을 받은 곡 정보만 사용합니다.</p>
+  </section>
+
+  <!-- ===== 04 SPEC ===== -->
+  <section class="pad sec dark">
+    <p class="label">04 — Specification</p>
+    <h2>한 장의 <em style="color:var(--accent-2)">제원.</em></h2>
+    <p class="lead">구매 전에 확인하실 만한 것만 남겼습니다.</p>
+
+    <dl class="specs">
+      <div><dt>음반 중량</dt><dd>180g 버진 바이닐</dd></div>
+      <div><dt>재생 속도</dt><dd>33⅓ rpm</dd></div>
+      <div><dt>커팅</dt><dd>하프스피드 마스터</dd></div>
+      <div><dt>프레싱</dt><dd>EU · 1,000장</dd></div>
+      <div><dt>자켓</dt><dd>350g 게이트폴드</dd></div>
+      <div><dt>이너 슬리브</dt><dd>정전기 방지 프린트</dd></div>
+      <div><dt>부클릿</dt><dd>12페이지 · 크레딧</dd></div>
+      <div><dt>넘버링</dt><dd>자켓 안쪽 손번호</dd></div>
+      <div><dt>크기</dt><dd>312 × 312 × 8mm</dd></div>
+      <div><dt>총중량</dt><dd>620g (포장 포함)</dd></div>
+      <div><dt>카탈로그</dt><dd>AP-180-001</dd></div>
+      <div><dt>재판 여부</dt><dd>없음</dd></div>
+    </dl>
+    <p class="small" style="margin-top:14px">※ 바이닐 특성상 미세한 표면 자국이나 레이블 인쇄의 편차가 있을 수 있습니다. 재생에 영향이 없는 범위는 정상으로 안내드립니다.</p>
+  </section>
+
+  <!-- ===== 05 IN THE BOX ===== -->
+  <section class="pad sec">
+    <p class="label">05 — In the box</p>
+    <h2>상자 안에<br>들어 있는 것.</h2>
+    <p class="lead">선물로 바로 건넬 수 있도록 포장까지 마쳐 발송합니다. 가격표는 넣지 않습니다.</p>
+
+    <div class="kit">
+      <div><span>01</span><div><b>180g LP 1장</b><i>하프스피드 마스터 · EU 프레싱</i></div></div>
+      <div><span>02</span><div><b>게이트폴드 자켓</b><i>350g · 안쪽 손번호</i></div></div>
+      <div><span>03</span><div><b>프린트 이너 슬리브</b><i>정전기 방지 · 가사 수록</i></div></div>
+      <div><span>04</span><div><b>12페이지 부클릿</b><i>크레딧 · 제작 노트</i></div></div>
+      <div><span>05</span><div><b>디지털 다운로드 카드</b><i>고해상 24bit/96kHz</i></div></div>
+      <div><span>06</span><div><b>보관 파우치 · 손편지</b><i>선물 포장 · 리본 포함</i></div></div>
+    </div>
+
+    <div class="fig fig--natural" style="margin-top:26px">
+      <img src="img/lp-jacket-edition.jpg" alt="자켓과 이너 슬리브, 레코드로 구성된 한정판 LP 패키지" width="1402" height="1122">
+    </div>
+    <div class="figcap"><span><b>02</b> 패키지 구성 · 자켓 / 슬리브 / 180g</span><span>AP-180 / Package</span></div>
+  </section>
+
+  <!-- ===== 06 EDITIONS ===== -->
+  <section class="pad sec" style="background:var(--paper-2)">
+    <p class="label">06 — Editions</p>
+    <h2>세 가지 <em style="color:var(--accent)">판본.</em></h2>
+    <p class="lead">같은 마스터, 다른 형태. 모든 판본에 동일한 하프스피드 커팅이 적용됩니다.</p>
+
+    <div class="editions">
+      <div class="edition">
+        <div>
+          <div class="tag">EDITION 01</div>
+          <h4>Standard — 180g 1LP</h4>
+          <p>게이트폴드 자켓 · 프린트 이너 슬리브 · 12p 부클릿 · 손번호.</p>
+        </div>
+        <div class="pr">79,000원<span>1,000장</span></div>
+      </div>
+      <div class="edition">
+        <div>
+          <div class="tag">EDITION 02</div>
+          <h4>Collector — 2LP 45rpm</h4>
+          <p>45rpm 2장 구성으로 홈 간격을 더 넓혔습니다. 180g · 무광 박스 · 부클릿 20p.</p>
+        </div>
+        <div class="pr">129,000원<span>300장</span></div>
+      </div>
+      <div class="edition">
+        <div>
+          <div class="tag">EDITION 03</div>
+          <h4>Studio — Box Set</h4>
+          <p>2LP + 실크스크린 프린트 1점 + 제작 노트 원고 · 시리얼 각인.</p>
+        </div>
+        <div class="pr">249,000원<span>100장</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 07 COMPARE ===== -->
+  <section class="pad sec">
+    <p class="label">07 — Compare</p>
+    <h2>무엇이 <em style="color:var(--accent)">남는가.</em></h2>
+    <p class="lead">같은 음악을 담는 세 가지 방법을 나란히 두었습니다. 우열이 아니라 남는 방식의 차이입니다.</p>
+
+    <div class="tbl" style="margin-top:26px">
+      <table>
+        <thead>
+          <tr><th>항목</th><th class="mine"><small>ARCHIVE PRESS</small>AP-180</th><th>CD</th><th>스트리밍</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>소유</td><td class="mine">물건으로 소장</td><td>매체 소장</td><td class="no">계정에 종속</td></tr>
+          <tr><td>수록 해상도</td><td class="mine">아날로그 (마스터 커팅)</td><td>16bit / 44.1kHz</td><td>서비스별 상이</td></tr>
+          <tr><td>듣는 방식</td><td class="mine">A면 → 뒤집기 → B면</td><td>트랙 선택</td><td>알고리즘 추천</td></tr>
+          <tr><td>부속물</td><td class="mine">자켓 · 부클릿 · 크레딧</td><td>해당 없음</td><td class="no">없음</td></tr>
+          <tr><td>20년 뒤</td><td class="mine">그 자리에 있음</td><td>플레이어에 따라</td><td class="no">카탈로그에서 내려갈 수 있음</td></tr>
+          <tr><td>가격</td><td class="mine">79,000원 (1회)</td><td>15,000~20,000원</td><td>월 8,000~11,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:12px">※ 비교는 일반적인 이용 방식을 정리한 것이며, 스트리밍 서비스의 음질·가격은 요금제에 따라 다릅니다.</p>
+  </section>
+
+  <!-- ===== 08 CARE ===== -->
+  <section class="pad sec" style="padding-top:0">
+    <p class="label">08 — Care</p>
+    <h2>오래 듣는<br>세 가지 습관.</h2>
+    <div class="steps">
+      <div>
+        <div class="d">HABIT 01</div>
+        <h4>세워서 보관합니다</h4>
+        <p>눕혀 쌓으면 무게가 아래 판을 누릅니다. 자켓과 함께 세워 두세요.</p>
+      </div>
+      <div>
+        <div class="d">HABIT 02</div>
+        <h4>틀기 전에 한 번 쓸어냅니다</h4>
+        <p>카본 브러시로 홈을 따라 한 바퀴. 먼지는 소리보다 바늘을 먼저 닳게 합니다.</p>
+      </div>
+      <div>
+        <div class="d">HABIT 03</div>
+        <h4>바늘 압력 2.0g</h4>
+        <p>가볍게 걸면 오히려 홈을 긁습니다. 이 판은 2.0g에서 가장 안정적입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIFESTYLE ===== -->
+  <section style="padding:0">
+    <div class="overlay-fig" style="height:520px">
+      <img src="img/lp-lifestyle-room.jpg" alt="해질 무렵 진공관 앰프와 턴테이블, LP 수납장이 있는 거실" width="1536" height="1024">
+      <div class="cap">
+        <p class="label" style="color:var(--accent-2)">A place to keep</p>
+        <h2 style="color:#fff;font-size:27px;line-height:1.4">선반의 한 칸이,<br>그 앨범의 자리가 됩니다.</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 09 TRUST ===== -->
+  <section class="pad sec dark">
+    <p class="label">09 — Shipping &amp; promise</p>
+    <h2>파손 없이,<br>번호를 지켜서.</h2>
+    <p class="lead">바이닐은 배송 사고가 가장 잦은 품목입니다. 포장과 보상 기준을 미리 정해 두었습니다.</p>
+    <div class="trust">
+      <div><b>전용 박스</b><p>모서리 보강 + 비닐 완충재. 2중 포장으로 발송합니다.</p></div>
+      <div><b>파손 재발송</b><p>개봉 영상 또는 사진 확인 후 재발송. 반품 없이 진행합니다.</p></div>
+      <div><b>번호 보존</b><p>재발송 시 같은 번호로 맞춰 보내드립니다(재고 범위 내).</p></div>
+      <div><b>7일 교환</b><p>미개봉 상태 7일 내 교환. 개봉 후에는 파손만 해당됩니다.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="pad sec">
+    <p class="label">FAQ</p>
+    <h2>구매 전에<br>많이 묻는 것들.</h2>
+    <div class="faq">
+      <details open>
+        <summary>턴테이블이 없는데 살 수 있나요?</summary>
+        <div class="a">살 수 있습니다. 다만 재생하려면 33⅓을 지원하는 턴테이블이 필요합니다. <b>입문용 10만원대 기기로도 충분히 재생됩니다.</b> 어떤 기기를 사야 할지 모르시면 예산을 알려주세요. 저희가 두세 가지를 추려 회신드립니다.</div>
+      </details>
+      <details>
+        <summary>정말 재판이 없나요?</summary>
+        <div class="a">1,000장 프레싱이 끝나면 커팅 스탬퍼를 폐기합니다. 재판을 하려면 커팅부터 다시 해야 하므로 같은 판본은 나오지 않습니다. <b>다만 판본(Standard / Collector / Studio)이 다르면 별도 제작될 수 있습니다.</b></div>
+      </details>
+      <details>
+        <summary>번호는 무작위인가요?</summary>
+        <div class="a">주문 순서대로 부여됩니다. 특정 번호를 원하시면 주문 메모에 남겨주세요. 재고 범위 내에서 우선 배정합니다. 1번·777번 같은 번호는 별도 안내 없이 마감될 수 있습니다.</div>
+      </details>
+      <details>
+        <summary>휘어 있거나 소리가 튀면 어떻게 하나요?</summary>
+        <div class="a">개봉 영상이나 사진을 보내주시면 확인 후 재발송합니다. <b>미세한 표면 자국과 레이블 인쇄 편차는 정상 범위</b>이며, 재생에 영향이 있는 휨·스킵만 불량으로 처리합니다.</div>
+      </details>
+      <details>
+        <summary>선물 포장과 메시지를 넣을 수 있나요?</summary>
+        <div class="a">가능합니다. 주문 메모에 받는 분 성함과 메시지를 남겨주세요. 손으로 쓴 카드를 동봉하며, 가격표는 넣지 않습니다. 배송지는 주문자와 다르게 지정하실 수 있습니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section id="cta" class="cta" style="background:var(--ink)">
+    <p class="label label--center" style="color:var(--accent-2)">Numbered 1,000</p>
+    <h2 style="color:#fff">1,000장.<br>그다음은 없습니다.</h2>
+    <p style="color:#a89f8c">주문 순서대로 번호가 매겨집니다. 마감 후에는 같은 판본이 다시 나오지 않습니다.</p>
+    <a href="#cta" class="btn btn--light">79,000원에 구매하기</a>
+    <div class="guarantee" style="color:#a89f8c">
+      <span>파손 재발송</span><span>7일 교환</span><span>선물 포장</span><span>고해상 다운로드</span>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="fbrand">ARCHIVE PRESS</div>
+    <p>본 페이지는 <b>전환설계소</b>의 상세페이지 제작 예시 시안입니다. 레이블·음반·수록곡·가격은 모두 가상이며 실제 판매와 무관합니다.</p>
+    <div class="frow">
+      <span>© 2026 전환설계소 — Detail Page Sample 02 (LP Edition)</span>
+      <span><a href="../index.html">포트폴리오로 돌아가기</a></span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

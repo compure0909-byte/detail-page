@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SB-90 스트리트 포터블 카세트 라디오 — 상세페이지 시안 05 | 전환설계소</title>
+<meta name="description" content="옐로우와 매트 블랙, 아머 케이스의 스트리트 포터블 카세트 라디오 상세페이지 시안. 860px 세로형, 전환설계소 제작 예시.">
+<link rel="stylesheet" href="retro-base.css">
+<style>
+  :root{
+    --paper:#f4f3ee;--paper-2:#e8e6de;--ink:#15171b;--ink-2:#41454a;--muted:#85898d;
+    --line:rgba(21,23,27,.16);
+  }
+  body{background:#d3d1c9}
+  h2 em{background:linear-gradient(transparent 60%,var(--yellow) 60%);padding:0 3px}
+  h1 em{background:linear-gradient(transparent 58%,var(--yellow) 58%);padding:0 4px}
+  .dark h2 em,.band h2 em{background:none;padding:0}
+  .masthead{display:flex;justify-content:space-between;align-items:baseline;padding:24px 0 0;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;position:relative;z-index:3}
+  .masthead b{color:var(--ink)}
+  /* hero: image top, overlapping text card */
+  .heroimg{position:relative;margin-top:18px;height:520px;overflow:hidden;border-radius:2px}
+  .heroimg img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
+  .heroimg .tag{position:absolute;top:22px;left:64px;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;font-weight:800;color:var(--ink);background:var(--yellow);padding:8px 13px}
+  .herocard{position:relative;margin:-96px 0 0;width:78%;background:var(--paper);padding:36px 40px 34px;border-top:4px solid var(--yellow)}
+  .herocard h1{font-size:50px;line-height:1.12}
+  .herocard .sub{margin-top:16px;font-size:14px;line-height:1.9;color:var(--ink-2)}
+  .herocard .meta{margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--muted);line-height:1.95}
+  .herocard .meta b{color:var(--ink)}
+  .pricebar{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding:34px 0 34px}
+  .pricebar .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--muted);font-weight:800}
+  .pricebar .amt{display:flex;align-items:baseline;gap:9px;margin-top:4px}
+  .pricebar .amt b{font-size:36px;font-weight:900;letter-spacing:-.05em}
+  .pricebar .amt s{font-size:14px;color:#a8acaf}
+  .pricebar .sub{font-size:11.5px;font-weight:800;color:var(--yellow-deep);margin-top:3px}
+  .specstrip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .specstrip>div{padding:20px 16px;border-right:1px solid var(--line)}
+  .specstrip>div:last-child{border-right:0}
+  .specstrip b{display:block;font-size:22px;letter-spacing:-.04em;margin-bottom:3px;font-weight:900}
+  .specstrip span{font-size:10.5px;color:var(--muted);font-weight:700}
+  /* numbered reasons */
+  .reasons{margin-top:36px;display:grid;gap:0;border-top:1px solid var(--line)}
+  .reason{display:grid;grid-template-columns:1fr 88px;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+  .reason h4{font-size:20px;margin-bottom:6px}
+  .reason p{font-size:13px;color:var(--ink-2);line-height:1.85}
+  .reason .big{font-family:var(--mono);font-size:44px;line-height:1;text-align:right;color:transparent;-webkit-text-stroke:1.4px var(--yellow-2);letter-spacing:-.02em}
+  /* quote band */
+  .band{background:var(--yellow);color:var(--ink);padding:52px 64px}
+  .band p{font-size:24px;font-weight:900;line-height:1.6;letter-spacing:-.035em;max-width:640px}
+  .band b{background:var(--ink);color:var(--yellow);padding:0 6px}
+  /* lineup */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+  .color{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fffdf7}
+  .color .ph{height:260px;overflow:hidden}
+  .color .ph img{width:100%;height:100%;object-fit:cover}
+  .color .bd{padding:18px 18px 20px}
+  .color .k{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--yellow-deep);font-weight:800}
+  .color h4{font-size:17px;margin:6px 0 5px}
+  .color p{font-size:12px;color:var(--muted);line-height:1.7}
+  .color .pr{margin-top:10px;font-size:14px;font-weight:900}
+  @media (max-width:680px){
+    .heroimg{height:330px}
+    .herocard{width:100%;margin:-60px 0 0;padding:26px 24px}
+    .herocard h1{font-size:30px}
+    .specstrip{grid-template-columns:1fr 1fr}
+    .specstrip>div{border-bottom:1px solid var(--line)}
+    .reason{grid-template-columns:1fr 52px}
+    .reason .big{font-size:30px}
+    .band{padding:36px 24px}
+    .band p{font-size:18px}
+    .two{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ribbon">SAMPLE — 상세페이지 제작 <b>시안 05</b> · 브랜드·가격·스펙은 모두 가상입니다 · <a href="index.html">← 전환설계소 포트폴리오</a></div>
+
+  <!-- HERO -->
+  <section class="pad" style="padding-bottom:0">
+    <div class="masthead"><span><b>STREET BEAT</b> / SB-90</span><span>SPORT CASSETTE RADIO · 2026</span></div>
+  </section>
+
+  <div class="heroimg">
+    <img src="img/armor-hero.jpg" alt="옐로우 러버 범퍼와 매트 블랙 패널의 스포츠 카세트 플레이어" width="1200" height="960">
+    <div class="tag">NEW EDITION · LEMON / BLACK</div>
+  </div>
+
+  <div class="pad" style="padding-bottom:0">
+    <div class="herocard">
+      <p class="label">Built to be carried</p>
+      <h1>떨어뜨려도<br>그대로 <em>틀립니다.</em></h1>
+      <p class="sub">
+        옐로우 러버 범퍼가 모서리를 감싸고, 버튼은 손가락보다 조금 크게 튀어나왔습니다.
+        장갑을 낀 손으로도 누를 수 있게. 예쁘게 두는 오브제가 아니라, 밖에서 쓰는 기계입니다.
+      </p>
+      <div class="meta">
+        <b>스피커</b> 40mm ×2 &nbsp;·&nbsp; <b>출력</b> 3W × 2<br>
+        <b>기능</b> 카세트 · FM · 블루투스 · AUX
+      </div>
+    </div>
+  </div>
+
+  <section class="pad">
+    <div class="pricebar">
+      <div>
+        <div class="lbl">SB-90 LEMON</div>
+        <div class="amt"><b>159,000원</b><s>179,000원</s></div>
+        <div class="sub">첫 물량 500대 · 무이자 6개월</div>
+      </div>
+      <a href="#cta" class="btn btn--yellow">구매하기</a>
+    </div>
+
+    <div class="specstrip">
+      <div><b>3W×2</b><span>스테레오 출력</span></div>
+      <div><b>1.5m</b><span>생활 방수</span></div>
+      <div><b>14시간</b><span>충전 연속 재생</span></div>
+      <div><b>398g</b><span>본체 무게</span></div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="pad sec">
+    <p class="label">Why rugged</p>
+    <h2>밖에서 쓰는 기기는<br>예뻐서는 <em>안 됩니다.</em></h2>
+    <p class="lead">가방에 넣고, 자전거에 걸고, 벤치에 내려놓습니다. 그렇게 써도 되는 물건이 필요했습니다.</p>
+
+    <div class="reasons">
+      <div class="reason">
+        <div>
+          <h4>범퍼가 먼저 닿습니다</h4>
+          <p>모서리를 감싼 3mm 러버 범퍼가 충격을 먼저 받습니다. 1m 높이 낙하 시험을 20회 통과했고, 셸은 그대로였습니다.</p>
+        </div>
+        <div class="big">01</div>
+      </div>
+      <div class="reason">
+        <div>
+          <h4>버튼은 장갑 위에서도</h4>
+          <p>키 높이를 1.8mm 더 올렸습니다. 겨울 장갑을 낀 손으로도 재생과 정지가 구분됩니다.</p>
+        </div>
+        <div class="big">02</div>
+      </div>
+      <div class="reason">
+        <div>
+          <h4>비를 맞아도 됩니다</h4>
+          <p>IPX4 생활 방수. 뚜껑과 버튼 틈에 실링을 넣었습니다. 물에 담그는 것은 안 되지만, 소나기 정도는 견딥니다.</p>
+        </div>
+        <div class="big">03</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETAIL -->
+  <section class="sec" style="padding-top:0">
+    <div class="pad">
+      <p class="label">Detail</p>
+      <h2>러버와 메탈의<br>두께감.</h2>
+      <p class="lead">범퍼는 사출이 아니라 이중 사출입니다. 안쪽은 단단하게, 바깥은 말랑하게.</p>
+    </div>
+    <div class="bleed fig fig--square" style="margin-top:34px">
+      <img src="img/armor-detail.jpg" alt="러버 범퍼 모서리와 리세스 버튼 매크로, 물방울" width="1200" height="800">
+    </div>
+    <div class="pad" style="padding-top:34px">
+      <div class="g3">
+        <div class="card"><div class="k">범퍼</div><h4>이중 사출 러버</h4><p>경도 70/50 두 층. 눌러 보면 안쪽이 단단한 게 느껴집니다.</p></div>
+        <div class="card"><div class="k">버튼</div><h4>리세스 메탈 키</h4><p>패널보다 1.8mm 튀어나온 키. 장갑 낀 손으로도 구분됩니다.</p></div>
+        <div class="card"><div class="k">창</div><h4>강화 클리어 창</h4><p>2mm 폴리카보네이트. 민트 테이프가 그대로 보입니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STREET -->
+  <section style="padding:0">
+    <div class="overlay-fig" style="height:520px">
+      <img src="img/armor-street.jpg" alt="백팩 카라비너에 걸린 옐로우 포터블 카세트 플레이어" width="1200" height="800">
+      <div class="cap">
+        <p class="label" style="color:var(--yellow)">Carry it</p>
+        <h2 style="color:#fff;font-size:27px;line-height:1.45">가방에 거는 순간,<br>음악이 짐이 아니라 장비가 됩니다.</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND QUOTE -->
+  <div class="band">
+    <p>“좋은 오디오는 조용히 있어도 되지만,<br><b>이 물건은 긁혀도 됩니다.</b>”</p>
+  </div>
+
+  <!-- LINEUP -->
+  <section class="pad sec">
+    <p class="label">Two colors</p>
+    <h2>레몬, 또는 <em>블랙.</em></h2>
+    <div class="two">
+      <div class="color">
+        <div class="ph"><img src="img/armor-hero.jpg" alt="SB-90 레몬" width="1200" height="960"></div>
+        <div class="bd">
+          <div class="k">LEMON</div>
+          <h4>SB-90 Lemon / Black</h4>
+          <p>옐로 범퍼와 블랙 패널. 멀리서도 보이는 배색.</p>
+          <div class="pr">159,000원</div>
+        </div>
+      </div>
+      <div class="color">
+        <div class="ph"><img src="img/armor-black.jpg" alt="SB-90 블랙" width="1200" height="800"></div>
+        <div class="bd">
+          <div class="k">BLACK</div>
+          <h4>SB-90 Black / Accent</h4>
+          <p>차콜 범퍼와 매트 블랙. 옐로 스트라이프만 남겼습니다.</p>
+          <div class="pr">169,000원</div>
+        </div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:16px">두 색 모두 동일한 유닛과 회로를 사용합니다. 색상에 따른 소리 차이는 없습니다.</p>
+  </section>
+
+  <!-- SPEC -->
+  <section class="pad sec" style="background:var(--paper-2)">
+    <p class="label">Specification</p>
+    <h2>기계로서의 <em>기본.</em></h2>
+    <dl class="specs">
+      <div><dt>스피커</dt><dd>40mm 풀레인지 ×2</dd></div>
+      <div><dt>출력</dt><dd>3W + 3W</dd></div>
+      <div><dt>주파수 응답</dt><dd>70Hz – 16kHz</dd></div>
+      <div><dt>카세트</dt><dd>재생 · 녹음 (TYPE I/II)</dd></div>
+      <div><dt>라디오</dt><dd>FM 87.5–108</dd></div>
+      <div><dt>블루투스</dt><dd>5.3</dd></div>
+      <div><dt>방수</dt><dd>IPX4 (생활 방수)</dd></div>
+      <div><dt>배터리</dt><dd>2,000mAh · 14시간</dd></div>
+      <div><dt>크기</dt><dd>148 × 92 × 38mm</dd></div>
+      <div><dt>무게</dt><dd>398g</dd></div>
+    </dl>
+    <p class="small" style="margin-top:16px">※ 라디오 수신은 지역과 실내 환경에 따라 차이가 있습니다. IPX4는 물 튀김 수준이며, 물에 담그지 마세요.</p>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="pad sec">
+    <p class="label">Compare</p>
+    <h2>휴대용 스피커와<br>무엇이 <em>다른가.</em></h2>
+    <div class="tbl" style="margin-top:30px">
+      <table>
+        <thead>
+          <tr><th>항목</th><th class="mine"><small>STREET BEAT</small>SB-90</th><th>휴대용 BT 스피커</th><th>스마트폰</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>카세트 재생</td><td class="mine">지원 · 녹음 가능</td><td class="no">미지원</td><td class="no">미지원</td></tr>
+          <tr><td>라디오</td><td class="mine">FM 지원</td><td>일부</td><td class="no">앱</td></tr>
+          <tr><td>충격 보호</td><td class="mine">러버 범퍼 · 1m 낙하</td><td>없음</td><td>케이스</td></tr>
+          <tr><td>방수</td><td class="mine">IPX4</td><td>IPX5–7</td><td>IP68</td></tr>
+          <tr><td>조작 방식</td><td class="mine">물리 키 · 다이얼</td><td>앱 · 버튼</td><td>화면</td></tr>
+          <tr><td>가격</td><td class="mine">159,000원</td><td>50,000–300,000원</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:14px">※ 비교군은 일반적인 동급 제품의 공개 스펙을 기준으로 정리한 예시입니다.</p>
+  </section>
+
+  <!-- TRUST -->
+  <section class="pad sec dark">
+    <p class="label">Promise</p>
+    <h2>A/S를 위해<br>만든 기기입니다.</h2>
+    <p class="lead">일체형 사출 바디는 고장 나면 버려야 합니다. SB-90은 범퍼부터 나사로 열립니다.</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.18);margin-top:32px" class="trustrow">
+      <div style="padding:20px 16px 0;border-right:1px solid rgba(255,255,255,.14)"><b style="display:block;font-size:13.5px;margin-bottom:5px">1년 무상 A/S</b><p style="font-size:11px;color:#9a9ea4;line-height:1.7">부품 재고 10년 보관.</p></div>
+      <div style="padding:20px 16px 0;border-right:1px solid rgba(255,255,255,.14)"><b style="display:block;font-size:13.5px;margin-bottom:5px">분해 가능</b><p style="font-size:11px;color:#9a9ea4;line-height:1.7">나사 조립 · 범퍼 교체 가능.</p></div>
+      <div style="padding:20px 16px 0;border-right:1px solid rgba(255,255,255,.14)"><b style="display:block;font-size:13.5px;margin-bottom:5px">7일 교환</b><p style="font-size:11px;color:#9a9ea4;line-height:1.7">수령 후 7일 내 무조건.</p></div>
+      <div style="padding:20px 16px 0"><b style="display:block;font-size:13.5px;margin-bottom:5px">당일 출고</b><p style="font-size:11px;color:#9a9ea4;line-height:1.7">평일 오후 2시 이전 결제.</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="pad sec">
+    <p class="label">FAQ</p>
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>정말 떨어뜨려도 괜찮나요?</summary>
+        <div class="a">1m 높이에서 콘크리트 바닥 낙하 시험을 20회 진행했습니다. <b>모서리 범퍼가 충격을 받아</b> 본체와 카세트 재생에는 문제가 없었습니다. 다만 화면이나 렌즈가 있는 기기가 아니므로, 반복 충격은 권하지 않습니다.</div>
+      </details>
+      <details>
+        <summary>라디오가 잘 잡히나요?</summary>
+        <div class="a">FM은 도심 실내에서도 대체로 잘 잡힙니다. <b>안테나를 펼치면 수신이 개선</b>됩니다. AM은 지원하지 않습니다.</div>
+      </details>
+      <details>
+        <summary>테이프 녹음도 되나요?</summary>
+        <div class="a">됩니다. 내장 마이크 또는 AUX 입력으로 녹음할 수 있습니다. 라디오 방송을 테이프에 담는 것도 가능합니다.</div>
+      </details>
+      <details>
+        <summary>물에 빠뜨리면 어떻게 되나요?</summary>
+        <div class="a"><b>IPX4는 물 튀김까지</b>입니다. 담그면 고장 날 수 있습니다. 젖었을 때는 전원을 끄고 뚜껑을 열어 완전히 말린 뒤 사용하세요.</div>
+      </details>
+      <details>
+        <summary>색상 실물은 어떤가요?</summary>
+        <div class="a">사진은 자연광 기준입니다. 실내 조명에서 레몬은 조금 더 차분하게, 블랙은 더 어둡게 보입니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="cta yellowband">
+    <p class="label label--center">First 500</p>
+    <h2>첫 500대,<br>159,000원.</h2>
+    <p style="color:#5a4a1c">이후 물량은 정가 179,000원으로 판매됩니다. 색상은 주문 시 선택하실 수 있습니다.</p>
+    <a href="#cta" class="btn">159,000원에 구매하기</a>
+    <div class="guarantee" style="color:#5a4a1c">
+      <span>1년 무상 A/S</span><span>7일 교환</span><span>당일 출고</span>
+    </div>
+  </section>
+
+  <div class="hazard"></div>
+
+  <footer class="foot">
+    <div class="fbrand">STREET BEAT</div>
+    <p>본 페이지는 <b>전환설계소</b>의 상세페이지 제작 예시 시안입니다. 브랜드·제품·가격·스펙은 모두 가상이며 실제 판매와 무관합니다.</p>
+    <div class="frow">
+      <span>© 2026 전환설계소 — Detail Page Sample 05</span>
+      <span><a href="index.html">포트폴리오로 돌아가기</a></span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
