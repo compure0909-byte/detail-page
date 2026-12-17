@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>성경 도량형 · 시공간 계산기</title>
+<style>
+  :root {
+    --bg: #f7f3ea;
+    --surface: #fffdf8;
+    --surface-2: #efe8d8;
+    --ink: #221d17;
+    --ink-muted: #6c6154;
+    --border: #dfd4c0;
+    --accent: #9b2c2c;
+    --accent-soft: #f5e2df;
+    --gold: #a97522;
+    --gold-soft: #f6ebd5;
+    --cola-red: #e41c23;
+    --cola-dark: #2b130e;
+    --shadow: 0 4px 16px rgba(34, 29, 23, 0.07);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15120f;
+      --surface: #201c17;
+      --surface-2: #2b251e;
+      --ink: #f3ece0;
+      --ink-muted: #aba092;
+      --border: #3a3228;
+      --accent: #e06c65;
+      --accent-soft: #3a201f;
+      --gold: #dfb15b;
+      --gold-soft: #352b18;
+      --cola-red: #ef333a;
+      --cola-dark: #1c0b08;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 4px 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .brand-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 2px 0 0;
+    font-family: Hahmlet, serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .cola-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Category Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 2px 10px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .tab.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  /* Presets Strip */
+  .presets-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin: 2px 2px 6px;
+  }
+  .presets {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .preset-btn {
+    flex: 0 0 auto;
+    background: var(--gold-soft);
+    color: var(--ink);
+    border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+    border-radius: 10px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .preset-btn:active { transform: scale(0.97); }
+
+  /* Grid Layout for Wide Screens */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .main-grid {
+      grid-template-columns: 1.02fr 0.98fr;
+      align-items: start;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .testament-pill {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* Controls */
+  .input-row {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  input[type="number"], input[type="time"], select {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    outline: none;
+  }
+  input[type="number"] {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    text-align: right;
+  }
+  input:focus, select:focus {
+    border-color: var(--accent);
+  }
+  .quick-nums {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .q-btn {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    cursor: pointer;
+  }
+
+  /* Result Hero */
+  .result-hero {
+    background: var(--surface-2);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .result-main {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    word-break: break-word;
+  }
+  .result-sub {
+    margin-top: 6px;
+    font-size: 13.5px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .verse-box {
+    border-left: 3px solid var(--gold);
+    padding: 6px 12px;
+    background: var(--gold-soft);
+    border-radius: 0 10px 10px 0;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .verse-ref {
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12px;
+  }
+
+  /* Coca-Cola 500ml Visual Comparison Card */
+  .cola-card {
+    background: linear-gradient(180deg, var(--surface) 0%, color-mix(in srgb, var(--accent-soft) 35%, var(--surface)) 100%);
+    border: 1.5px solid color-mix(in srgb, var(--cola-red) 35%, var(--border));
+  }
+  .cola-summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .cola-count {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--cola-red);
+  }
+  .cola-spec {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .stage {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 12px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+  }
+  .stage-note {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    text-align: center;
+    font-weight: 500;
+  }
+  .bottle-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 6px;
+    max-width: 100%;
+  }
+  .bottle-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .bottle-cap-txt {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+  .length-stage {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 12px;
+    min-height: 175px;
+    padding: 6px 8px 0;
+    border-bottom: 2px solid var(--border);
+  }
+  .scale-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 0;
+  }
+  .target-bar {
+    width: 54px;
+    border-radius: 8px 8px 0 0;
+    background: linear-gradient(180deg, var(--gold) 0%, color-mix(in srgb, var(--gold) 70%, var(--ink)) 100%);
+    border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+    transition: height 0.25s ease;
+    position: relative;
+  }
+  .bar-label {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .weight-balance {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .w-row {
+    display: grid;
+    grid-template-columns: 88px 1fr 78px;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .w-track {
+    height: 18px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .w-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Time View */
+  .time-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .time-card-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .time-card-item strong { font-size: 14px; }
+  .time-card-item span { font-size: 12.5px; color: var(--ink-muted); }
+
+  /* Reference Table */
+  .ref-list {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 600px) {
+    .ref-list { grid-template-columns: 1fr 1fr; }
+  }
+  .ref-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    font-family: inherit;
+    color: var(--ink);
+  }
+  .ref-item.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .ref-name { font-weight: 700; font-size: 13.5px; }
+  .ref-desc { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+  .ref-val {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .wage-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 12.5px;
+  }
+  .wage-box input { width: 120px; padding: 6px 8px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand-kicker">구약 · 신약 성경 도량형 &amp; 시공간</div>
+      <h1>성경 단위 변환 계산기</h1>
+    </div>
+    <div class="cola-badge" title="기준: 높이 20.5cm · 지름 6.5cm · 용량 500ml · 무게 520g">
+      🥤 코카콜라 500ml 비교
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="단위 종류"></nav>
+
+  <div class="presets-label">✨ 성경 속 명장면 바로 대입하기</div>
+  <div class="presets" id="presets"></div>
+
+  <div class="main-grid">
+    <!-- Left: Calculator -->
+    <section class="card" id="calcCard">
+      <div class="card-title">
+        <span id="calcTitle">변환 계산</span>
+        <span class="testament-pill" id="unitBadge">구약 · 신약</span>
+      </div>
+
+      <div id="standardCalc">
+        <div class="input-row">
+          <input type="number" id="qtyInput" min="0" step="any" value="1" aria-label="수량">
+          <select id="unitSelect" aria-label="성경 단위 선택"></select>
+        </div>
+        <div class="quick-nums" id="quickNums">
+          <button class="q-btn" data-v="0.5">0.5</button>
+          <button class="q-btn" data-v="1">1</button>
+          <button class="q-btn" data-v="3">3</button>
+          <button class="q-btn" data-v="6">6</button>
+          <button class="q-btn" data-v="10">10</button>
+          <button class="q-btn" data-v="30">30</button>
+          <button class="q-btn" data-v="100">100</button>
+          <button class="q-btn" data-v="300">300</button>
+        </div>
+
+        <div class="result-hero">
+          <div class="result-main" id="resultMain">-</div>
+          <div class="result-sub" id="resultSub">-</div>
+        </div>
+
+        <div class="wage-box" id="wageBox" style="display:none;">
+          <span>👷 오늘 하루 품삯(1데나리온) 기준</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <input type="number" id="wageInput" value="120000" step="10000" min="10000">
+            <span>원</span>
+          </div>
+        </div>
+
+        <div class="verse-box" id="verseBox">
+          <span class="verse-ref" id="verseRef"></span>
+          <span id="verseNote"></span>
+        </div>
+      </div>
+
+      <div id="timeCalc" style="display:none;">
+        <div class="input-row" style="grid-template-columns: 1fr 1fr;">
+          <div>
+            <label style="font-size:12px;color:var(--ink-muted);font-weight:700;display:block;margin-bottom:4px;">현대 시각 입력</label>
+            <input type="time" id="modernTimeInput" value="15:00">
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--ink-muted);font-weight:700;display:block;margin-bottom:4px;">성경 시각 선택</label>
+            <select id="bibleTimeSelect"></select>
+          </div>
+        </div>
+        <div class="result-hero">
+          <div class="result-main" id="timeMain">제9시 (오후 3시)</div>
+          <div class="result-sub" id="timeSub">유대인 기도 시간 · 예수님 십자가 운명 시각</div>
+        </div>
+        <div class="time-grid" id="timeDetails"></div>
+      </div>
+    </section>
+
+    <!-- Right: Coca-Cola 500ml Graphic Comparison -->
+    <section class="card cola-card">
+      <div class="card-title">
+        <span id="colaCardTitle">🥤 코카콜라 500ml 페트병 그래픽 비교</span>
+        <span class="testament-pill" id="colaRatioPill">500ml 기준</span>
+      </div>
+      <div class="cola-summary">
+        <div class="cola-count" id="colaHeadline">-</div>
+        <div class="cola-spec" id="colaSpecText">기준: 높이 20.5cm · 용량 500ml · 무게 520g</div>
+      </div>
+      <div class="stage" id="colaStage"></div>
+    </section>
+  </div>
+
+  <div class="presets-label" style="margin-top:18px;">📖 이 분류의 성경 단위 전체 보기 (누르면 바로 선택)</div>
+  <div class="ref-list" id="refList"></div>
+</div>
+
+<script>
+const COLA = {
+  heightCm: 20.5,
+  widthCm: 6.5,
+  volMl: 500,
+  weightG: 520
+};
+
+const DATA = {
+  length: {
+    label: "📏 길이·크기",
+    units: [
+      { id: "finger", name: "손가락 너비 (에츠바)", testament: "구약", valCm: 1.85, ref: "렘 52:21 (놋기둥 두께 네 손가락)", note: "손가락 한 마디 폭, 1/4 손바닥 너비" },
+      { id: "hand", name: "손바닥 너비 (테파)", testament: "구약", valCm: 7.5, ref: "출 25:25 · 시 39:5 (나의 날이 한 뼘 길이만큼)", note: "엄지를 뺀 네 손가락 폭 (약 7.4~7.5cm)" },
+      { id: "span", name: "뼘 (제레트)", testament: "구약", valCm: 22.5, ref: "출 28:16 (흉패 한 뼘) · 삼상 17:4 (골리앗 키 6규빗 한 뼘)", note: "엄지 끝에서 새끼손가락 끝까지 = 반 규빗" },
+      { id: "cubit", name: "규빗 (일반 암마)", testament: "구약·신약", valCm: 45, ref: "창 6:15 (노아의 방주 300×50×30규빗) · 요 21:8 (약 200규빗)", note: "팔꿈치에서 가운뎃손가락 끝까지 (가장 흔한 성경 길이 기준)" },
+      { id: "long_cubit", name: "긴 규빗 (왕실 규빗)", testament: "구약", valCm: 52.5, ref: "겔 40:5 (한 손바닥 너비를 더한 규빗)", note: "일반 규빗(45cm) + 손바닥(7.5cm). 에스겔 성전·솔로몬 성전 측량" },
+      { id: "fathom", name: "길 (오르기아)", testament: "신약", valCm: 185, ref: "행 27:28 (물을 재어 보니 스무 길이 되고… 열다섯 길)", note: "양팔을 활짝 벌린 너비 = 4규빗 (약 1.8~1.85m, 수심 측정)" },
+      { id: "reed", name: "갈대 (측량 장대)", testament: "구약·신약", valCm: 270, ref: "겔 40:5 · 계 21:15 (금 갈대 자로 성을 측량)", note: "일반 6규빗 기준 약 2.7m (긴 규빗 기준 시 3.15m)" },
+      { id: "stadion", name: "스타디온 (스다디온)", testament: "신약", valCm: 18500, ref: "눅 24:13 (엠마오 25스타디온) · 요 11:18 (베다니 약 15스타디온)", note: "고대 경기장 1바퀴 거리 ≈ 185m (개역개정에서는 '리'로 의역되기도 함)" },
+      { id: "sabbath_way", name: "안식일 길", testament: "신약", valCm: 110000, ref: "행 1:12 (감람산에서 예루살렘까지 안식일에 가기 알맞은 길)", note: "약 2,000규빗~1.1km. 안식일에 허용된 최대 도보 거리" },
+      { id: "roman_mile", name: "밀리온 (성경 '리' 기준 1마일)", testament: "신약", valCm: 148000, ref: "마 5:41 (억지로 오 리를 가게 하거든 십 리를 동행하고)", note: "로마군 1,000보(1밀리온) ≈ 1.48km. 개역개정은 당시 한국어 감각으로 '오 리'로 번역" },
+      { id: "day_walk", name: "하룻길 (도보 하루 거리)", testament: "구약·신약", valCm: 3200000, ref: "민 11:31 · 눅 2:44 (동행 중에 있는 줄로 생각하고 하룻길을 간 후)", note: "고대 보병·순례자 하루 이동 거리 약 30~32km" }
+    ]
+  },
+  volume: {
+    label: "🫙 부피·용량",
+    units: [
+      { id: "log", name: "로그 (액체)", testament: "구약", valMl: 310, ref: "레 14:10 (나병 정결례 기름 한 로그)", note: "성경 최소 액체 단위. 달걀 약 6개 부피(약 310mL)" },
+      { id: "choenix", name: "되 (코이닉스 · 곡물)", testament: "신약", valMl: 1080, ref: "계 6:6 (한 데나리온에 밀 한 되요, 보리 석 되로다)", note: "성인 남성 하루치 식량(약 1.08L)" },
+      { id: "cab", name: "갑 (건량·액체)", testament: "구약", valMl: 1220, ref: "왕하 6:25 (사마리아 기근 때 비둘기 똥 사분의 일 갑이 은 다섯 세겔)", note: "4로그 ≈ 1.22L" },
+      { id: "omer", name: "오멜 (만나 기준)", testament: "구약", valMl: 2200, ref: "출 16:16 (각 사람의 식량대로 한 오멜씩 거두라)", note: "1/10 에바 ≈ 2.2L. 이스라엘 백성 1인 하루치 만나" },
+      { id: "hin", name: "힌 (기름·포도주)", testament: "구약", valMl: 3670, ref: "출 29:40 (포도주 사분의 일 힌) · 겔 4:11 (물 육분의 일 힌)", note: "12로그 ≈ 3.67L. 제사 때 기름·전제 포도주 계량" },
+      { id: "seah", name: "스아 (가루·곡물)", testament: "구약·신약", valMl: 7330, ref: "창 18:6 (사라에게 고운 가루 세 스아) · 마 13:33 (가루 서 말)", note: "1/3 에바 ≈ 7.33L. 3스아(=1에바)는 약 22L!" },
+      { id: "ephah", name: "에바 (곡물 표준)", testament: "구약", valMl: 22000, ref: "룻 2:17 (룻이 이삭을 떨어 보리가 한 에바쯤 된지라)", note: "10오멜 = 3스아 ≈ 22L. 룻이 하루 종일 주워 떤 보리 양" },
+      { id: "bath", name: "밧 (액체 표준)", testament: "구약", valMl: 22000, ref: "왕상 7:26 (솔로몬 놋바다에는 물 이천 밧을 담겠더라)", note: "에바와 같은 용량(≈ 22L). 6힌" },
+      { id: "metretes", name: "통 (메트레테스 · 신약)", testament: "신약", valMl: 39400, ref: "요 2:6 (가나 혼인잔치 두세 통 드는 돌항아리 여섯)", note: "그리스 액량 단위 약 39.4L (항아리 1개 = 2~3통 ≈ 80~118L)" },
+      { id: "homer", name: "호멜 / 고르 (최대 단위)", testament: "구약·신약", valMl: 220000, ref: "사 5:10 (한 호멜 종자를 뿌려도 한 에바를 거두리라) · 눅 16:7 (밀 백 석)", note: "10에바 = 10밧 ≈ 220L (나귀 한 마리가 싣는 짐)" }
+    ]
+  },
+  weight: {
+    label: "⚖️ 무게",
+    units: [
+      { id: "gerah", name: "게라 (최소 무게)", testament: "구약", valG: 0.57, ref: "출 30:13 (성소의 세겔은 이십 게라라)", note: "1/20 세겔 ≈ 0.57g (쥐엄나무 씨앗 1알 무게)" },
+      { id: "bekah", name: "베가 (반 세겔)", testament: "구약", valG: 5.7, ref: "출 38:26 (생명의 속전 한 사람에게 한 베가 곧 반 세겔)", note: "10게라 = 1/2 세겔 ≈ 5.7g" },
+      { id: "shekel", name: "세겔 (구약 표준)", testament: "구약", valG: 11.4, ref: "삼상 17:5 (골리앗의 비늘 갑옷 무게가 놋 오천 세겔)", note: "성경 기본 무게 ≈ 11.4g (5,000세겔 = 57kg)" },
+      { id: "litra", name: "근 (리트라 · 로마 파운드)", testament: "신약", valG: 327, ref: "요 12:3 (마리아가 지극히 비싼 향유 곧 순전한 나드 한 근을 가져다가)", note: "약 327g (한국 1근 600g보다 가벼움!)" },
+      { id: "mina_w", name: "므나 / 마네 (무게)", testament: "구약", valG: 570, ref: "왕상 10:17 (작은 방패에 든 금이 삼 마네라)", note: "50세겔 기준 ≈ 570g (겔 45:12은 60세겔=684g)" },
+      { id: "talent_w", name: "달란트 (최대 무게)", testament: "구약·신약", valG: 34200, ref: "삼하 12:30 (왕관의 보석 박힌 금 한 달란트) · 계 16:21 (우박 한 달란트)", note: "3,000세겔 = 60므나 ≈ 34.2kg" }
+    ]
+  },
+  time: {
+    label: "⏳ 시공간·달력",
+    units: []
+  },
+  money: {
+    label: "🪙 화폐·가치",
+    units: [
+      { id: "lepton", name: "렙돈 (최소 동전)", testament: "신약", valDen: 1/128, ref: "막 12:42 (가난한 과부는 와서 두 렙돈 곧 한 고드란트를 넣는지라)", note: "1/128 데나리온. 하루 품삯의 128분의 1" },
+      { id: "quadrans", name: "고드란트", testament: "신약", valDen: 1/64, ref: "마 5:26 (네가 호리라도 남김이 없이 다 갚기 전에는)", note: "2렙돈 = 1/64 데나리온" },
+      { id: "assarion", name: "앗사리온", testament: "신약", valDen: 1/16, ref: "마 10:29 (참새 두 마리가 한 앗사리온에 팔리지 않느냐)", note: "4고드란트 = 1/16 데나리온" },
+      { id: "denarius", name: "데나리온 (하루 품삯)", testament: "신약", valDen: 1, ref: "마 20:2 (품꾼들과 하루 한 데나리온씩 약속하여)", note: "로마 은화(약 3.9g). 성인 노동자 1일 임금" },
+      { id: "drachma", name: "드라크마 (그리스 은화)", testament: "신약", valDen: 1, ref: "눅 15:8 (어떤 여자가 열 드라크마가 있는데 하나를 잃으면)", note: "≈ 1데나리온 (하루 품삯)" },
+      { id: "didrachma", name: "디드라크마 (반 세겔 성전세)", testament: "신약", valDen: 2, ref: "마 17:24 (너희 선생은 반 세겔을 내지 아니하느냐)", note: "2드라크마 = 성전세 (이틀치 품삯)" },
+      { id: "stater", name: "세겔 / 스타테르 (은화 1냥)", testament: "구약·신약", valDen: 4, ref: "마 17:27 (물고기 입에서 한 세겔) · 마 26:15 (유다의 은 삼십 냥)", note: "4데나리온 (은 30냥 = 120일치 품삯 ≈ 4개월 임금)" },
+      { id: "mina_m", name: "므나 (화폐)", testament: "신약", valDen: 100, ref: "눅 19:13 (종 열을 불러 은화 열 므나를 주며)", note: "100드라크마 = 100일치 품삯" },
+      { id: "talent_m", name: "달란트 (화폐)", testament: "신약", valDen: 6000, ref: "마 25:15 (다섯 달란트, 두 달란트, 한 달란트) · 마 18:24 (일만 달란트)", note: "6,000데나리온 = 약 16~20년치 노동 임금!" }
+    ]
+  }
+};
+
+const PRESETS = [
+  { label: "🚢 노아의 방주 길이 (300규빗)", cat: "length", unit: "cubit", qty: 300 },
+  { label: "⚔️ 골리앗 키 (6.5규빗)", cat: "length", unit: "cubit", qty: 6.5 },
+  { label: "🛡️ 골리앗 갑옷 (5,000세겔)", cat: "weight", unit: "shekel", qty: 5000 },
+  { label: "🍞 만나 1일분 (1오멜)", cat: "volume", unit: "omer", qty: 1 },
+  { label: "🍷 가나 돌항아리 1통 (3메트레테스)", cat: "volume", unit: "metretes", qty: 3 },
+  { label: "🏺 마리아 나드 향유 (1근)", cat: "weight", unit: "litra", qty: 1 },
+  { label: "🪙 유다 은 30세겔", cat: "money", unit: "stater", qty: 30 },
+  { label: "👑 한 달란트 금 (34.2kg)", cat: "weight", unit: "talent_w", qty: 1 },
+  { label: "⏰ 제9시 (십자가 운명)", cat: "time", bibleTime: "9" }
+];
+
+const BIBLE_TIMES = [
+  { id: "1", label: "제1시 (오전 7시)", modern: "07:00", desc: "일출 후 1시간 — 유대 아침 시작" },
+  { id: "3", label: "제3시 (오전 9시)", modern: "09:00", desc: "행 2:15 오순절 성령강림 · 막 15:25 십자가 못박히심" },
+  { id: "6", label: "제6시 (정오 12시)", modern: "12:00", desc: "요 4:6 사마리아 여인 만남 · 마 27:45 온 땅이 어두워짐" },
+  { id: "9", label: "제9시 (오후 3시)", modern: "15:00", desc: "행 3:1 성전 기도 시간 · 예수님 십자가 운명 시각" },
+  { id: "11", label: "제11시 (오후 5시)", modern: "17:00", desc: "마 20:6 포도원 마지막 품꾼 부른 시각" },
+  { id: "w1", label: "밤 초경 (18:00~21:00)", modern: "19:30", desc: "로마 4경 중 제1경 — 해 질 녘 저녁 시간" },
+  { id: "w2", label: "밤 이경 (21:00~24:00)", modern: "22:30", desc: "로마 4경 중 제2경 — 구약 기드온 중경(22~02시) 시작" },
+  { id: "w3", label: "밤 삼경 / 닭 울 때 (00:00~03:00)", modern: "01:30", desc: "막 13:35 닭 울 때 — 가장 깊은 밤" },
+  { id: "w4", label: "밤 사경 / 새벽 (03:00~06:00)", modern: "04:30", desc: "마 14:25 예수님께서 바다 위로 걸어 제자들에게 오신 시각" }
+];
+
+// State
+let state = {
+  cat: localStorage.getItem("bu_cat") || "volume",
+  unit: localStorage.getItem("bu_unit") || "omer",
+  qty: parseFloat(localStorage.getItem("bu_qty") || "1") || 1,
+  wage: parseFloat(localStorage.getItem("bu_wage") || "120000") || 120000,
+  modernTime: localStorage.getItem("bu_mtime") || "15:00",
+  bibleTime: localStorage.getItem("bu_btime") || "9"
+};
+
+function saveState() {
+  localStorage.setItem("bu_cat", state.cat);
+  localStorage.setItem("bu_unit", state.unit);
+  localStorage.setItem("bu_qty", String(state.qty));
+  localStorage.setItem("bu_wage", String(state.wage));
+  localStorage.setItem("bu_mtime", state.modernTime);
+  localStorage.setItem("bu_btime", state.bibleTime);
+}
+
+// Coca-Cola 500ml SVG generator (contour PET bottle with dynamic fill 0..1)
+function colaBottleSVG(fillRatio = 1, w = 44, h = 112) {
+  const uid = "c" + Math.random().toString(36).slice(2, 8);
+  const clamped = Math.max(0, Math.min(1, fillRatio));
+  const liquidTop = 26 + (1 - clamped) * 76; // y from 26 (full neck) to 102 (bottom)
+  return `
+  <svg width="${w}" height="${h}" viewBox="0 0 56 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <clipPath id="bp_${uid}">
+        <path d="M22 14 L34 14 L35 24 C36 30 43 38 43 49 L43 66 C43 72 41 76 41 82 C41 90 44 97 44 108 C44 122 40 132 28 132 C16 132 12 122 12 108 C12 97 15 90 15 82 C15 76 13 72 13 66 L13 49 C13 38 20 30 21 24 Z"/>
+      </clipPath>
+    </defs>
+    <!-- Bottle glass/PET body -->
+    <path d="M22 14 L34 14 L35 24 C36 30 43 38 43 49 L43 66 C43 72 41 76 41 82 C41 90 44 97 44 108 C44 122 40 132 28 132 C16 132 12 122 12 108 C12 97 15 90 15 82 C15 76 13 72 13 66 L13 49 C13 38 20 30 21 24 Z" fill="rgba(220,232,240,0.28)" stroke="#9aa7b2" stroke-width="1.6"/>
+    <!-- Dark Cola Liquid -->
+    <g clip-path="url(#bp_${uid})">
+      <rect x="10" y="${liquidTop + 8}" width="36" height="130" fill="#2a110b"/>
+      <rect x="10" y="${liquidTop + 8}" width="36" height="4" fill="#5a2618" opacity="0.85"/>
+    </g>
+    <!-- Red Coca-Cola Waist Label -->
+    <g clip-path="url(#bp_${uid})">
+      <rect x="10" y="56" width="36" height="24" fill="#e41c23"/>
+      <text x="28" y="69" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="800" font-family="Pretendard, sans-serif">COLA</text>
+      <text x="28" y="77" text-anchor="middle" fill="#ffe5e5" font-size="6.2" font-weight="700" font-family="JetBrains Mono, monospace">500ml</text>
+    </g>
+    <!-- Highlight -->
+    <path d="M18 46 C17 52 17 65 17 75 C17 95 16 110 19 122" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
+    <!-- Red Cap -->
+    <rect x="21" y="6" width="14" height="8" rx="2" fill="#e41c23"/>
+    <rect x="20" y="13" width="16" height="3" rx="1" fill="#b81218"/>
+  </svg>`;
+}
+
+function fmtNum(n) {
+  if (n === 0) return "0";
+  if (Math.abs(n) >= 1000) return Math.round(n).toLocaleString("ko-KR");
+  if (Math.abs(n) >= 10) return Number(n.toFixed(1)).toLocaleString("ko-KR");
+  if (Math.abs(n) >= 1) return Number(n.toFixed(2)).toLocaleString("ko-KR");
+  return Number(n.toFixed(3)).toLocaleString("ko-KR");
+}
+
+function renderTabs() {
+  const el = document.getElementById("tabs");
+  el.innerHTML = Object.entries(DATA).map(([k, v]) =>
+    `<button class="tab ${state.cat === k ? "active" : ""}" data-cat="${k}">${v.label}</button>`
+  ).join("");
+  el.querySelectorAll(".tab").forEach(btn => {
+    btn.onclick = () => {
+      state.cat = btn.dataset.cat;
+      if (state.cat !== "time") {
+        state.unit = DATA[state.cat].units[0].id;
+        state.qty = 1;
+      }
+      saveState();
+      renderAll();
+    };
+  });
+}
+
+function renderPresets() {
+  const el = document.getElementById("presets");
+  el.innerHTML = PRESETS.map((p, idx) =>
+    `<button class="preset-btn" data-idx="${idx}">${p.label}</button>`
+  ).join("");
+  el.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.onclick = () => {
+      const p = PRESETS[Number(btn.dataset.idx)];
+      state.cat = p.cat;
+      if (p.cat === "time") {
+        state.bibleTime = p.bibleTime;
+        const found = BIBLE_TIMES.find(t => t.id === p.bibleTime);
+        if (found) state.modernTime = found.modern;
+      } else {
+        state.unit = p.unit;
+        state.qty = p.qty;
+      }
+      saveState();
+      renderAll();
+    };
+  });
+}
+
+function renderStandard() {
+  const catObj = DATA[state.cat];
+  const units = catObj.units;
+  let u = units.find(x => x.id === state.unit);
+  if (!u) { u = units[0]; state.unit = u.id; }
+
+  document.getElementById("standardCalc").style.display = "block";
+  document.getElementById("timeCalc").style.display = "none";
+  document.getElementById("calcTitle").textContent = `${catObj.label} 변환`;
+  document.getElementById("unitBadge").textContent = u.testament;
+
+  const sel = document.getElementById("unitSelect");
+  sel.innerHTML = units.map(item =>
+    `<option value="${item.id}" ${item.id === u.id ? "selected" : ""}>${item.name}</option>`
+  ).join("");
+  sel.onchange = () => { state.unit = sel.value; saveState(); renderStandard(); renderCola(); renderRefList(); };
+
+  const qtyEl = document.getElementById("qtyInput");
+  qtyEl.value = state.qty;
+  qtyEl.oninput = () => {
+    state.qty = Math.max(0, parseFloat(qtyEl.value) || 0);
+    saveState();
+    updateCalcOutputs();
+    renderCola();
+  };
+
+  document.querySelectorAll(".q-btn").forEach(b => {
+    b.onclick = () => {
+      state.qty = parseFloat(b.dataset.v);
+      qtyEl.value = state.qty;
+      saveState();
+      updateCalcOutputs();
+      renderCola();
+    };
+  });
+
+  const wageBox = document.getElementById("wageBox");
+  wageBox.style.display = state.cat === "money" ? "flex" : "none";
+  const wageInput = document.getElementById("wageInput");
+  wageInput.value = state.wage;
+  wageInput.oninput = () => {
+    state.wage = Math.max(1000, parseFloat(wageInput.value) || 120000);
+    saveState();
+    updateCalcOutputs();
+  };
+
+  updateCalcOutputs();
+}
+
+function updateCalcOutputs() {
+  const u = DATA[state.cat].units.find(x => x.id === state.unit) || DATA[state.cat].units[0];
+  const q = state.qty;
+  let main = "", sub = "";
+
+  if (state.cat === "length") {
+    const cm = q * u.valCm;
+    const m = cm / 100;
+    const km = m / 1000;
+    if (km >= 1) main = `${fmtNum(km)} km`;
+    else if (m >= 1) main = `${fmtNum(m)} m`;
+    else main = `${fmtNum(cm)} cm`;
+    sub = `${fmtNum(cm)} cm · ${fmtNum(m)} m · 성인 키(170cm)의 ${fmtNum(cm / 170)}배`;
+  } else if (state.cat === "volume") {
+    const ml = q * u.valMl;
+    const l = ml / 1000;
+    main = l >= 1 ? `${fmtNum(l)} L` : `${fmtNum(ml)} mL`;
+    sub = `${fmtNum(ml)} mL · 종이컵(180ml) 약 ${fmtNum(ml / 180)}잔`;
+  } else if (state.cat === "weight") {
+    const g = q * u.valG;
+    const kg = g / 1000;
+    main = kg >= 1 ? `${fmtNum(kg)} kg` : `${fmtNum(g)} g`;
+    sub = `${fmtNum(g)} g · 한국 근(600g) 기준 ${fmtNum(g / 600)}근`;
+  } else if (state.cat === "money") {
+    const days = q * u.valDen;
+    const won = days * state.wage;
+    main = won >= 100000000
+      ? `${fmtNum(won / 100000000)}억 원`
+      : won >= 10000
+        ? `${fmtNum(won / 10000)}만 원`
+        : `${Math.round(won).toLocaleString("ko-KR")}원`;
+    sub = `성인 하루 품삯(1데나리온)의 ${fmtNum(days)}일치 · 약 ${fmtNum(days / 365)}년 임금`;
+  }
+
+  document.getElementById("resultMain").textContent = main;
+  document.getElementById("resultSub").textContent = sub;
+  document.getElementById("verseRef").textContent = `📖 ${u.ref}`;
+  document.getElementById("verseNote").textContent = u.note;
+}
+
+function renderTime() {
+  document.getElementById("standardCalc").style.display = "none";
+  document.getElementById("timeCalc").style.display = "block";
+  document.getElementById("calcTitle").textContent = "⏳ 유대·로마 시공간 변환";
+  document.getElementById("unitBadge").textContent = "해 질 때 하루 시작";
+
+  const bSel = document.getElementById("bibleTimeSelect");
+  bSel.innerHTML = BIBLE_TIMES.map(t =>
+    `<option value="${t.id}" ${t.id === state.bibleTime ? "selected" : ""}>${t.label}</option>`
+  ).join("");
+  const mIn = document.getElementById("modernTimeInput");
+  mIn.value = state.modernTime;
+
+  function computeFromModern(hhmm) {
+    const [hh, mm] = hhmm.split(":").map(Number);
+    const totalMin = hh * 60 + mm;
+    let infoMain = "", infoSub = "";
+    if (hh >= 6 && hh < 18) {
+      const jewishH = (hh - 6) + (mm > 0 ? Math.round((mm/60)*10)/10 : 0);
+      const dispH = mm === 0 ? `제${hh - 6}시` : `제${hh - 6}시 ${mm}분경`;
+      infoMain = `${dispH} (유대 낮 시간)`;
+      infoSub = `일출(오전 6시 기준) 후 ${hh - 6}시간 ${mm}분 경과`;
+    } else {
+      let watch = "";
+      if (hh >= 18 && hh < 21) watch = "로마 밤 초경 (제1경)";
+      else if (hh >= 21) watch = "로마 밤 이경 (제2경)";
+      else if (hh < 3) watch = "로마 밤 삼경 (닭 울 때)";
+      else watch = "로마 밤 사경 (새벽)";
+      infoMain = watch;
+      infoSub = `구약 3경 기준: ${hh >= 18 && hh < 22 ? "초경(18~22시)" : (hh >= 22 || hh < 2) ? "중경(22~02시)" : "새벽경(02~06시)"}`;
+    }
+    const found = BIBLE_TIMES.find(t => t.id === state.bibleTime);
+    document.getElementById("timeMain").textContent = infoMain;
+    document.getElementById("timeSub").textContent = infoSub;
+    document.getElementById("timeDetails").innerHTML = `
+      <div class="time-card-item"><strong>유대 하루의 시작</strong><span>전날 해 질 때 (18:00경) → 오늘 해 질 때</span></div>
+      <div class="time-card-item"><strong>선택한 성경 시각</strong><span>${found ? found.desc : ""}</span></div>
+      <div class="time-card-item"><strong>참고: 유대 달력</strong><span>태음태양력(니산월 1월 = 양력 3~4월 유월절)</span></div>
+    `;
+  }
+
+  mIn.oninput = () => { state.modernTime = mIn.value; saveState(); computeFromModern(state.modernTime); renderCola(); };
+  bSel.onchange = () => {
+    state.bibleTime = bSel.value;
+    const found = BIBLE_TIMES.find(t => t.id === bSel.value);
+    if (found) { state.modernTime = found.modern; mIn.value = found.modern; }
+    saveState();
+    computeFromModern(state.modernTime);
+    renderCola();
+  };
+  computeFromModern(state.modernTime);
+}
+
+function renderCola() {
+  const stage = document.getElementById("colaStage");
+  const head = document.getElementById("colaHeadline");
+  const pill = document.getElementById("colaRatioPill");
+  const spec = document.getElementById("colaSpecText");
+
+  if (state.cat === "time") {
+    pill.textContent = "시간 · 이동거리";
+    spec.textContent = "성경 하룻길(32km) vs 코카콜라 500ml 병 세우기";
+    const [hh] = state.modernTime.split(":").map(Number);
+    const isDay = hh >= 6 && hh < 18;
+    const walkKm = isDay ? Math.max(0, (hh - 6) * 4) : 0;
+    const bottles = Math.round((walkKm * 100000) / COLA.heightCm);
+    head.textContent = isDay ? `일출 후 도보 약 ${walkKm}km` : "야간 경계 시간";
+    stage.innerHTML = `
+      <div style="display:flex;align-items:center;gap:14px;">
+        ${colaBottleSVG(isDay ? Math.min(1, (hh - 6) / 12) : 0.25, 58, 146)}
+        <div style="text-align:left;font-size:13px;">
+          <div style="font-weight:800;font-size:15px;margin-bottom:4px;">${isDay ? `오늘 낮 도보 ≈ 코카콜라 ${bottles.toLocaleString("ko-KR")}병 길이` : "밤에는 이동보다 파수(경계)"}</div>
+          <div style="color:var(--ink-muted);">성경의 하루는 <b>저녁 6시(해 질 때)</b>에 시작해, 낮 12시간(제1시~12시)과 밤 4경으로 나뉩니다.</div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const u = DATA[state.cat].units.find(x => x.id === state.unit) || DATA[state.cat].units[0];
+  const q = state.qty;
+
+  if (state.cat === "volume") {
+    const ml = q * u.valMl;
+    const ratio = ml / COLA.volMl;
+    pill.textContent = "부피 비교 (500ml)";
+    spec.textContent = "코카콜라 500ml 1병 = 500 mL";
+    head.textContent = `코카콜라 500ml × ${fmtNum(ratio)}병`;
+
+    if (ratio <= 12) {
+      const full = Math.floor(ratio);
+      const rem = ratio - full;
+      let html = `<div class="bottle-grid">`;
+      for (let i = 0; i < full; i++) {
+        html += `<div class="bottle-item">${colaBottleSVG(1, 38, 96)}<span class="bottle-cap-txt">#${i + 1}</span></div>`;
+      }
+      if (rem > 0.01 || (full === 0 && ratio > 0)) {
+        const pct = Math.round(rem * 100);
+        html += `<div class="bottle-item">${colaBottleSVG(rem, 38, 96)}<span class="bottle-cap-txt">${pct}%</span></div>`;
+      }
+      html += `</div><div class="stage-note">총 <b>${fmtNum(ml)} mL</b> — 500ml 페트병 ${full}병${rem > 0.01 ? ` + ${Math.round(rem * 100)}% 채운 1병` : ""} 분량이에요.</div>`;
+      stage.innerHTML = html;
+    } else {
+      const showN = 8;
+      let html = `<div class="bottle-grid">`;
+      for (let i = 0; i < showN; i++) {
+        html += `<div class="bottle-item">${colaBottleSVG(1, 34, 86)}</div>`;
+      }
+      html += `</div><div style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:800;color:var(--cola-red);">… 총 ${fmtNum(ratio)}병!</div>`;
+      html += `<div class="stage-note">1.5L 페트병으로는 약 <b>${fmtNum(ml / 1500)}병</b>, 20L 생수통으로는 약 <b>${fmtNum(ml / 20000)}통</b>이에요.</div>`;
+      stage.innerHTML = html;
+    }
+  } else if (state.cat === "length") {
+    const cm = q * u.valCm;
+    const ratio = cm / COLA.heightCm;
+    pill.textContent = "높이·길이 비교 (20.5cm)";
+    spec.textContent = "코카콜라 500ml 세로 높이 = 20.5 cm";
+    head.textContent = `콜라병 높이 × ${fmtNum(ratio)}배`;
+
+    const maxPx = 150;
+    let colaH, targetH, note;
+    if (ratio >= 1) {
+      targetH = maxPx;
+      colaH = Math.max(10, Math.round(maxPx / ratio));
+      note = ratio > 15
+        ? `콜라병(20.5cm)이 너무 작아 최소 높이는 강조해 두었어요. 실제로는 콜라병을 <b>${fmtNum(ratio)}개</b> 세운 길이입니다!`
+        : `실제 비율! 성경 단위(${fmtNum(cm)}cm)가 500ml 콜라병(20.5cm)보다 <b>${fmtNum(ratio)}배</b> 큽니다.`;
+    } else {
+      colaH = maxPx;
+      targetH = Math.max(8, Math.round(maxPx * ratio));
+      note = `실제 비율! 500ml 콜라병(20.5cm)의 약 <b>${Math.round(ratio * 100)}%</b> 크기예요.`;
+    }
+    const colaW = Math.max(14, Math.round(colaH * 0.4));
+    stage.innerHTML = `
+      <div class="length-stage">
+        <div class="scale-col">
+          <div class="bar-label" style="color:var(--cola-red);">20.5 cm</div>
+          ${colaBottleSVG(1, colaW, colaH)}
+          <div class="bar-label">코카콜라 500ml</div>
+        </div>
+        <div class="scale-col">
+          <div class="bar-label" style="color:var(--gold);">${cm >= 100 ? fmtNum(cm / 100) + " m" : fmtNum(cm) + " cm"}</div>
+          <div class="target-bar" style="height:${targetH}px;"></div>
+          <div class="bar-label">${u.name.split(" ")[0]} × ${fmtNum(q)}</div>
+        </div>
+      </div>
+      <div class="stage-note">${note}</div>`;
+  } else if (state.cat === "weight") {
+    const g = q * u.valG;
+    const ratio = g / COLA.weightG;
+    pill.textContent = "무게 비교 (520g)";
+    spec.textContent = "코카콜라 500ml 가득 찬 무게 ≈ 520 g";
+    head.textContent = `콜라병 무게 × ${fmtNum(ratio)}병`;
+    const maxW = Math.max(g, COLA.weightG, 1);
+    const pctCola = Math.max(4, Math.round((COLA.weightG / maxW) * 100));
+    const pctTarget = Math.max(4, Math.round((g / maxW) * 100));
+    stage.innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+        ${colaBottleSVG(1, 36, 90)}
+        <div style="font-size:13px;font-weight:700;">500ml 콜라 1병(520g) 대비 <span style="color:var(--cola-red);font-size:16px;">${fmtNum(ratio)}배</span></div>
+      </div>
+      <div class="weight-balance">
+        <div class="w-row">
+          <span>🥤 콜라 1병</span>
+          <div class="w-track"><div class="w-fill" style="width:${pctCola}%;background:var(--cola-red);"></div></div>
+          <span style="text-align:right;">520 g</span>
+        </div>
+        <div class="w-row">
+          <span>⚖️ 성경 단위</span>
+          <div class="w-track"><div class="w-fill" style="width:${pctTarget}%;background:var(--gold);"></div></div>
+          <span style="text-align:right;">${g >= 1000 ? fmtNum(g / 1000) + " kg" : fmtNum(g) + " g"}</span>
+        </div>
+      </div>
+      <div class="stage-note">들었을 때 500ml 코카콜라 페트병 약 <b>${fmtNum(ratio)}개</b>를 든 묵직함이에요.</div>`;
+  } else if (state.cat === "money") {
+    const days = q * u.valDen;
+    const won = days * state.wage;
+    const colaPrice = 2000; // 편의점 500ml 콜라 약 2,000원 기준
+    const bottles = won / colaPrice;
+    pill.textContent = "구매력 비교";
+    spec.textContent = "편의점 코카콜라 500ml 1병 = 약 2,000원 기준";
+    head.textContent = `콜라 약 ${fmtNum(bottles)}병 살 수 있는 가치`;
+    stage.innerHTML = `
+      <div style="display:flex;align-items:center;gap:14px;">
+        ${colaBottleSVG(1, 50, 126)}
+        <div style="text-align:left;">
+          <div style="font-size:15px;font-weight:800;margin-bottom:4px;">오늘 가치로 코카콜라 500ml <b>${fmtNum(bottles)}병</b>!</div>
+          <div style="font-size:12.5px;color:var(--ink-muted);">성경 속 하루 품삯(1데나리온=${(state.wage/10000).toFixed(0)}만 원)을 편의점 콜라 1병(2,000원)으로 환산한 직관적 구매력이에요.</div>
+        </div>
+      </div>`;
+  }
+}
+
+function renderRefList() {
+  const el = document.getElementById("refList");
+  if (state.cat === "time") {
+    el.innerHTML = BIBLE_TIMES.map(t => `
+      <button class="ref-item ${state.bibleTime === t.id ? "selected" : ""}" data-tid="${t.id}">
+        <div><div class="ref-name">${t.label}</div><div class="ref-desc">${t.desc}</div></div>
+        <div class="ref-val">${t.modern}</div>
+      </button>
+    `).join("");
+    el.querySelectorAll(".ref-item").forEach(btn => {
+      btn.onclick = () => {
+        state.bibleTime = btn.dataset.tid;
+        const found = BIBLE_TIMES.find(x => x.id === state.bibleTime);
+        if (found) state.modernTime = found.modern;
+        saveState();
+        renderAll();
+      };
+    });
+    return;
+  }
+  const units = DATA[state.cat].units;
+  el.innerHTML = units.map(u => {
+    let valStr = "";
+    if (state.cat === "length") valStr = u.valCm >= 100 ? `${fmtNum(u.valCm / 100)} m` : `${fmtNum(u.valCm)} cm`;
+    else if (state.cat === "volume") valStr = u.valMl >= 1000 ? `${fmtNum(u.valMl / 1000)} L` : `${u.valMl} mL`;
+    else if (state.cat === "weight") valStr = u.valG >= 1000 ? `${fmtNum(u.valG / 1000)} kg` : `${u.valG} g`;
+    else if (state.cat === "money") valStr = `${fmtNum(u.valDen)}일 품삯`;
+    return `
+      <button class="ref-item ${state.unit === u.id ? "selected" : ""}" data-uid="${u.id}">
+        <div><div class="ref-name">${u.name}</div><div class="ref-desc">${u.ref}</div></div>
+        <div class="ref-val">${valStr}</div>
+      </button>`;
+  }).join("");
+  el.querySelectorAll(".ref-item").forEach(btn => {
+    btn.onclick = () => {
+      state.unit = btn.dataset.uid;
+      saveState();
+      renderAll();
+    };
+  });
+}
+
+function renderAll() {
+  renderTabs();
+  renderPresets();
+  if (state.cat === "time") renderTime();
+  else renderStandard();
+  renderCola();
+  renderRefList();
+}
+
+renderAll();
+</script>
+</body>
+</html>
