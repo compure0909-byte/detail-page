@@ -500,6 +500,7 @@
     transition: transform 0.34s ease, opacity 0.34s ease;
   }
   .a2hs.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .a2hs[hidden] { display: none; }
   .a2hs-ico { font-size: 19px; line-height: 1; flex: 0 0 auto; }
   .a2hs-body { flex: 1 1 auto; min-width: 0; line-height: 1.32; }
   .a2hs-body b { display: block; font-size: 12.5px; font-weight: 700; }
@@ -625,7 +626,7 @@
   <div class="ref-list" id="refList"></div>
 </div>
 
-<div class="a2hs" id="a2hs" role="status" aria-live="polite">
+<div class="a2hs" id="a2hs" role="status" aria-live="polite" hidden>
   <span class="a2hs-ico" aria-hidden="true">📲</span>
   <div class="a2hs-body">
     <b>홈 화면에 추가</b>
@@ -660,7 +661,9 @@
   function show() {
     if (standalone() || dismissed()) return;
     bar.hidden = false;
-    requestAnimationFrame(function () { bar.classList.add("show"); });
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { bar.classList.add("show"); });
+    });
   }
 
   const ua = navigator.userAgent;
