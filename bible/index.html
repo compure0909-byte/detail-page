@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>성경 도량형 · 시공간 계산기</title>
+
+<!-- 홈 화면 설치(PWA) -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<meta name="theme-color" content="#8e2b2c">
+<meta name="application-name" content="성경 계산기">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="성경 계산기">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   :root {
     --bg: #f7f3ea;
@@ -465,6 +476,56 @@
     font-size: 12.5px;
   }
   .wage-box input { width: 120px; padding: 6px 8px; font-size: 14px; }
+
+  /* 홈 화면에 추가 안내 (조용한 배너) */
+  .a2hs {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(34, 29, 23, 0.18);
+    transform: translateY(160%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.34s ease, opacity 0.34s ease;
+  }
+  .a2hs.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .a2hs-ico { font-size: 19px; line-height: 1; flex: 0 0 auto; }
+  .a2hs-body { flex: 1 1 auto; min-width: 0; line-height: 1.32; }
+  .a2hs-body b { display: block; font-size: 12.5px; font-weight: 700; }
+  .a2hs-body span { display: block; font-size: 11.5px; color: var(--ink-muted); }
+  .a2hs-btn {
+    flex: 0 0 auto;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .a2hs-x {
+    flex: 0 0 auto;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 15px;
+    line-height: 1;
+    padding: 4px 2px;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -563,6 +624,78 @@
   <div class="presets-label" style="margin-top:18px;">📖 이 분류의 성경 단위 전체 보기 (누르면 바로 선택)</div>
   <div class="ref-list" id="refList"></div>
 </div>
+
+<div class="a2hs" id="a2hs" role="status" aria-live="polite">
+  <span class="a2hs-ico" aria-hidden="true">📲</span>
+  <div class="a2hs-body">
+    <b>홈 화면에 추가</b>
+    <span id="a2hsSub">앱처럼 전체화면으로 열려요</span>
+  </div>
+  <button class="a2hs-btn" id="a2hsGo" type="button" hidden>설치</button>
+  <button class="a2hs-x" id="a2hsClose" type="button" aria-label="안내 닫기">✕</button>
+</div>
+
+<script>
+(function () {
+  const bar = document.getElementById("a2hs");
+  if (!bar) return;
+  const sub = document.getElementById("a2hsSub");
+  const go = document.getElementById("a2hsGo");
+  const close = document.getElementById("a2hsClose");
+  const KEY = "bible.a2hs.dismissed.v1";
+
+  function standalone() {
+    return window.matchMedia("(display-mode: standalone)").matches ||
+           window.matchMedia("(display-mode: fullscreen)").matches ||
+           window.navigator.standalone === true;
+  }
+  function dismissed() {
+    try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+  }
+  function dismiss() {
+    bar.classList.remove("show");
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    setTimeout(function () { bar.hidden = true; }, 400);
+  }
+  function show() {
+    if (standalone() || dismissed()) return;
+    bar.hidden = false;
+    requestAnimationFrame(function () { bar.classList.add("show"); });
+  }
+
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) ||
+                (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/.test(ua);
+  if (!isIOS && !isAndroid) return;      // 데스크톱에서는 안내하지 않음
+  if (standalone() || dismissed()) return;
+
+  let deferred = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferred = e;
+    go.hidden = false;
+    show();
+  });
+  window.addEventListener("appinstalled", dismiss);
+
+  go.addEventListener("click", async function () {
+    if (!deferred) return;
+    deferred.prompt();
+    try { await deferred.userChoice; } catch (e) {}
+    deferred = null;
+    dismiss();
+  });
+  close.addEventListener("click", dismiss);
+
+  if (isIOS) {
+    sub.textContent = "Safari 하단 공유 버튼 → ‘홈 화면에 추가’";
+  } else {
+    sub.textContent = "Chrome 메뉴 ⋮ → ‘앱 설치’ 또는 ‘홈 화면에 추가’";
+  }
+  setTimeout(show, 2200);
+})();
+</script>
 
 <script>
 const COLA = {

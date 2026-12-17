@@ -1,0 +1,35 @@
+{
+  "id": "/detail-page/bible/",
+  "name": "성경 도량형 · 시공간 계산기",
+  "short_name": "성경 계산기",
+  "description": "성경 속 길이·부피·무게·화폐 단위와 유대 시각을 코카콜라 500ml와 비교해 보는 계산기",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/detail-page/bible/",
+  "scope": "/detail-page/bible/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "background_color": "#f7f3ea",
+  "theme_color": "#8e2b2c",
+  "categories": ["education", "utilities", "reference"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
